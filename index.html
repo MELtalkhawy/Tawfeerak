@@ -171,7 +171,7 @@
     // 1. ضع رابط CSV المنشور من Google Sheets هنا لتحديث المنتجات تلقائياً من Make.com
     // الطريقة: في Google Sheets اختر File > Share > Publish to web > اختر CSV وانسخ الرابط
     // =========================================================================
-    const GOOGLE_SHEET_CSV_URL = "";
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUM25D8RgQVEmyMoIkMoitGLsnbv6FsVARL32uEc7xOA10uiuoX1BQ30Kng8mWkp96MUOIFtL8ZYk0/pub?gid=0&single=true&output=csv";
 
     // منتجات افتراضية للعرض الفوري قبل ربط Google Sheets
     const FALLBACK_PRODUCTS = [
@@ -209,9 +209,11 @@
         } else if (char === ',' && !inQuotes) {
           row.push(cell.trim());
           cell = "";
-        } else if ((char === '' || char === '
+        } else if ((char === '
+' || char === '
 ') && !inQuotes) {
-          if (char === '' && nextChar === '
+          if (char === '
+' && nextChar === '
 ') i++;
           row.push(cell.trim());
           if (row.some(item => item !== "")) rows.push(row);
