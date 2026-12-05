@@ -3,429 +3,355 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>توفيرك (Tawfeerak) | أقوى العروض والخصومات اليومية</title>
-  <meta name="description" content="اكتشف أفضل العروض والخصومات الحصرية المختارة بعناية يومياً بأفضل الأسعار على متجر توفيرك." />
+  <title>توفيرك | أقوى عروض وتخفيضات أمازون مصر ونون</title>
+  <meta name="description" content="اكتشف أحدث العروض اليومية والخصومات الحصرية من أمازون مصر ونون محدثة تلقائياً على مدار الساعة." />
 
-  <!-- Open Graph / Facebook / WhatsApp -->
+  <!-- Open Graph / Social Media Link Preview (Facebook, WhatsApp, Telegram) -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://tawfeerak-store.vercel.app/" />
-  <meta property="og:title" content="توفيرك (Tawfeerak) | أقوى العروض والخصومات اليومية" />
-  <meta property="og:description" content="اكتشف أفضل العروض والخصومات الحصرية المختارة بعناية يومياً بأفضل الأسعار." />
-  <meta property="og:image" content="https://tawfeerak-store.vercel.app/og-image.png" />
+  <meta property="og:site_name" content="توفيرك للعروض" />
+  <meta property="og:title" content="توفيرك | أقوى عروض وتخفيضات أمازون مصر ونون" />
+  <meta property="og:description" content="تابع أقوى العروض والخصومات الحصرية اليومية بروابط شراء مباشرة من المتاجر الرسمية." />
+  <meta property="og:image" content="/preview.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-
-  <!-- Twitter / Telegram -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="توفيرك (Tawfeerak) | أقوى العروض والخصومات اليومية" />
-  <meta name="twitter:description" content="اكتشف أفضل العروض والخصومات الحصرية المختارة بعناية يومياً بأفضل الأسعار." />
-  <meta name="twitter:image" content="https://tawfeerak-store.vercel.app/og-image.png" />
+  <meta name="twitter:title" content="توفيرك | أقوى عروض وتخفيضات أمازون مصر ونون" />
+  <meta name="twitter:description" content="تابع أقوى العروض والخصومات الحصرية اليومية بروابط شراء مباشرة من المتاجر الرسمية." />
+  <meta name="twitter:image" content="/preview.jpg" />
 
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0B132B',
+              navy: '#1C2541',
+              gold: '#F59E0B',
+              amber: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
-    body { font-family: 'Cairo', sans-serif; background-color: #f8fafc; }
-    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+    }
+    .product-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(11, 19, 43, 0.14);
+    }
+    .desc-list ul {
+      list-style-type: disc;
+      padding-right: 1.25rem;
+      margin: 0;
+    }
+    .desc-list li {
+      margin-bottom: 0.35rem;
+    }
   </style>
 </head>
-<body class="text-slate-800 flex flex-col min-h-screen">
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
 
   <!-- Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
-      <div class="flex items-center justify-between w-full md:w-auto">
-        <a href="#" class="text-2xl font-extrabold text-amber-600 flex items-center gap-2">
-          <span>🔥</span> <span>توفيرك</span> <span class="text-sm font-bold text-slate-400">| Tawfeerak</span>
-        </a>
-        <span class="md:hidden text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full font-bold">تحديث تلقائي</span>
+  <header class="bg-gradient-to-l from-brand-dark via-brand-navy to-brand-dark text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-brand-dark font-black text-2xl shadow-md">
+          %
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">توفيرك <span class="text-amber-400">للعروض</span></h1>
+          <p class="text-xs text-slate-300">أقوى تخفيضات أمازون مصر ونون لحظة بلحظة</p>
+        </div>
       </div>
 
-      <!-- Search Bar -->
-      <div class="relative w-full md:w-96">
-        <input id="searchInput" type="text" placeholder="ابحث عن منتج، ساعة، راوتر..."
-          class="w-full bg-slate-100 border border-slate-200 rounded-xl py-2 px-4 pr-10 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition" />
-        <span class="absolute right-3 top-2.5 text-slate-400">🔍</span>
+      <!-- Search Box -->
+      <div class="w-full sm:w-80 md:w-96 relative">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="ابحث عن منتج أو عرض..."
+          class="w-full bg-white/10 border border-white/20 text-white placeholder-slate-300 rounded-xl py-2.5 pr-4 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white/15 transition"
+        />
+        <svg class="w-5 h-5 text-slate-300 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
       </div>
-    </div>
-
-    <!-- Categories Bar -->
-    <div id="categoriesBar" class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-slate-100">
-      <button data-cat="all" class="cat-btn active bg-slate-900 text-white px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">الكل</button>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
-    <!-- Loading State -->
-    <div id="loader" class="text-center py-20">
-      <div class="inline-block w-10 h-10 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
-      <p class="mt-3 text-slate-500 font-semibold">جاري تحميل أحدث عروض توفيرك...</p>
-    </div>
+  <!-- Hero Banner -->
+  <section class="bg-brand-dark text-white border-b border-amber-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 text-center md:text-right">
+        <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold px-3 py-1 rounded-full">
+          تحديث تلقائي مستمر على مدار 24 ساعة
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+          وفّر فلوسك مع أقوى الصفقات اليومية المختارة بعناية
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+          نجمع لك أفضل الخصومات الحقيقية من المتاجر الرسمية بروابط شراء مباشرة وآمنة.
+        </p>
+      </div>
 
-    <!-- Empty State -->
-    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
-      <p id="emptyTitle" class="text-lg font-bold text-slate-700">لا توجد منتجات مطابقة لبحثك حالياً</p>
-      <p id="emptySub" class="text-sm text-slate-500 mt-1">جرب البحث بكلمة أخرى أو تصفح كل الأقسام</p>
+      <!-- Store Filter Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2" id="filterButtons">
+        <button data-store="all" class="filter-btn active bg-amber-500 text-brand-dark font-bold px-4 py-2 rounded-xl text-sm shadow transition">
+          كل العروض
+        </button>
+        <button data-store="أمازون" class="filter-btn bg-white/10 hover:bg-white/20 text-white font-semibold px-4 py-2 rounded-xl text-sm transition">
+          أمازون مصر
+        </button>
+        <button data-store="نون" class="filter-btn bg-white/10 hover:bg-white/20 text-white font-semibold px-4 py-2 rounded-xl text-sm transition">
+          نون
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+    <!-- Status / Counter Bar -->
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="dealsCount" class="text-sm font-bold text-slate-600">جاري تحميل أحدث العروض...</span>
+      </div>
+      <button onclick="loadProducts(true)" class="text-xs font-bold text-brand-navy hover:text-amber-600 flex items-center gap-1 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        تحديث القائمة
+      </button>
     </div>
 
     <!-- Products Grid -->
-    <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards injected dynamically -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+      <p class="text-lg font-bold text-slate-700 mb-1">لا توجد عروض مطابقة لبحثك حالياً</p>
+      <p class="text-sm text-slate-500">جرّب مسح نص البحث أو اختيار "كل العروض".</p>
+    </div>
   </main>
 
   <!-- Footer -->
-  <footer class="bg-slate-900 text-slate-400 text-center py-8 mt-12 text-xs">
-    <div class="max-w-4xl mx-auto px-4 space-y-5">
-      <!-- Navigation Links for Info Pages -->
-      <nav class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-slate-200 font-bold text-xs sm:text-sm border-b border-slate-800 pb-4">
-        <button onclick="openPageModal('about')" class="hover:text-amber-400 transition">من نحن</button>
-        <span class="text-slate-700">•</span>
-        <button onclick="openPageModal('privacy')" class="hover:text-amber-400 transition">سياسة الخصوصية</button>
-        <span class="text-slate-700">•</span>
-        <button onclick="openPageModal('terms')" class="hover:text-amber-400 transition">اتفاقية الاستخدام</button>
-        <span class="text-slate-700">•</span>
-        <button onclick="openPageModal('contact')" class="hover:text-amber-400 transition">اتصل بنا</button>
-      </nav>
-
-      <!-- Social Media Buttons -->
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="https://www.facebook.com/DiscountMarket.Egypt" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold px-4 py-2 rounded-xl transition shadow-sm">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
-          <span>تابعنا على فيسبوك</span>
-        </a>
-        <a href="https://www.instagram.com/discountmarket.eg" target="_blank" rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 hover:opacity-95 text-white font-bold px-4 py-2 rounded-xl transition shadow-sm">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
-          <span>تابعنا على إنستجرام</span>
-        </a>
-      </div>
-
-      <div class="space-y-1.5">
-        <p class="text-slate-300 font-bold">توفيرك (Tawfeerak) — دليلك لأقوى صفقات التسوق اليومية</p>
-        <p class="text-slate-400 leading-relaxed max-w-2xl mx-auto">
-          بصفتي مسوقاً بالعمولة، أربح عمولة من عمليات الشراء المؤهلة دون أي تكلفة إضافية عليك. جميع الأسعار والعروض تخضع للتحديث المستمر على المتاجر الأصلية.
-        </p>
-        <p class="text-slate-500 pt-2">© 2026 جميع الحقوق محفوظة لمتجر توفيرك (Tawfeerak)</p>
-      </div>
+  <footer class="bg-brand-dark text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center space-y-2">
+      <p class="text-sm font-bold text-white">توفيرك للعروض — بوابتك الذكية للتسوق الموفر في مصر</p>
+      <p class="text-xs text-slate-400">
+        تنويه: بصفتنا شركاء تسويق بالعمولة (Amazon Associates)، قد نحصل على عمولة بسيطة من عمليات الشراء المؤهلة دون أي تكلفة إضافية على المشتري.
+      </p>
     </div>
   </footer>
 
-  <!-- Modal Container for Legal & Info Pages -->
-  <div id="infoModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closePageModal()">
-    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-      <!-- Modal Header -->
-      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-        <h2 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900"></h2>
-        <button onclick="closePageModal()" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold flex items-center justify-center transition" aria-label="إغلاق">✕</button>
-      </div>
-      <!-- Modal Body -->
-      <div id="modalBody" class="p-6 overflow-y-auto text-sm text-slate-700 leading-relaxed space-y-4"></div>
-      <!-- Modal Footer -->
-      <div class="px-6 py-3 bg-slate-50 border-t border-slate-200 text-left">
-        <button onclick="closePageModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-5 py-2 rounded-xl transition">إغلاق</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const SHEET_PUB_ID = "2PACX-1vSUM25D8RgQVEmyMoIkMoitGLsnbv6FsVARL32uEc7xOA10uiuoX1BQ30Kng8mWkp96MUOIFtL8ZYk0";
-    const SHEET_URLS = [
-      `https://docs.google.com/spreadsheets/d/e/${SHEET_PUB_ID}/pub?output=csv`,
-      `https://docs.google.com/spreadsheets/d/e/${SHEET_PUB_ID}/pub?gid=0&single=true&output=csv`
+    // =========================================================================
+    // 1. ضع رابط CSV المنشور من Google Sheets هنا لتحديث المنتجات تلقائياً من Make.com
+    // الطريقة: في Google Sheets اختر File > Share > Publish to web > اختر CSV وانسخ الرابط
+    // =========================================================================
+    const GOOGLE_SHEET_CSV_URL = "";
+
+    // منتجات افتراضية للعرض الفوري قبل ربط Google Sheets
+    const FALLBACK_PRODUCTS = [
+      {
+        Title: "راوتر TP-Link TL-WR840N لاسلكي بسرعة 300 ميجابت في الثانية - أبيض",
+        Price: "السعر على الموقع",
+        Description: "<ul><li>سرعة نقل لاسلكية تصل إلى 300 ميجابت في الثانية مثالية للبث والتصفح اليومي.</li><li>يدعم 4 أوضاع تشغيل متعددة: راوتر، موسع نطاق، نقطة وصول، و WISP.</li><li>سهولة الإعداد والتحكم الكامل عبر تطبيق Tether على الهاتف.</li></ul>",
+        Image: "preview.jpg",
+        Store: "أمازون مصر",
+        AffiliateLink: "https://amzn.to/3XbfhnW"
+      }
     ];
-    const AMAZON_TAG = "discountm0f7c-21";
 
     let allProducts = [];
-    let currentCategory = "all";
+    let activeStore = "all";
 
-    const PAGES_CONTENT = {
-      about: {
-        title: "من نحن — متجر توفيرك (Tawfeerak)",
-        body: `
-          <p class="font-bold text-slate-900 text-base">مرحباً بك في منصة توفيرك (Tawfeerak) — دليلك الذكي للتسوق وتوفير المال.</p>
-          <p><strong>توفيرك</strong> هو دليل تسوق إلكتروني متخصص في رصد وتجميع أقوى العروض والخصومات الحقيقية والصفقات اليومية من كبرى المتاجر الإلكترونية الموثوقة (وعلى رأسها أمازون مصر وأشهر منصات التجارة الإلكترونية).</p>
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
-            <h3 class="font-bold text-amber-900">🎯 مهمتنا ورؤيتنا:</h3>
-            <ul class="list-disc list-inside space-y-1 text-slate-700">
-              <li>توفير وقتك وجهدك في البحث وسط آلاف المنتجات للوصول إلى أفضل سعر فعلي.</li>
-              <li>انتقاء المنتجات الأعلى تقييماً والأكثر طلباً في الإلكترونيات، الأجهزة المنزلية، المستلزمات اليومية، والأزياء.</li>
-              <li>تحديث العروض بشكل آلي ومستمر على مدار الساعة لضمان استفادتك من التخفيضات اللحظية قبل نفاد الكمية.</li>
-            </ul>
-          </div>
-          <p>نحن لا نبيع المنتجات مباشرة ولا نتحمل تحصيل المدفوعات؛ بل نوجهك بضغطة زر واحدة إلى صفحة المنتج الرسمية في المتجر الأصلي لإتمام عملية الشراء بأمان تام والاستفادة من سياسات الشحن والاسترجاع الرسمية.</p>
-        `
-      },
-      privacy: {
-        title: "سياسة الخصوصية",
-        body: `
-          <p>نحن في <strong>توفيرك (Tawfeerak)</strong> نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية عند تصفحك للموقع. توضح هذه السياسة كيفية تعاملنا مع البيانات:</p>
-          <h3 class="font-bold text-slate-900">1. البيانات التي نجمعها:</h3>
-          <p>موقع توفيرك هو منصة عرض وتوجيه للعروض ولا يطلب منك إنشاء حساب أو إدخال بيانات بطاقات ائتمانية أو معلومات شخصية حساسة للتصفح. قد نقوم بجمع بيانات إحصائية عامة وغير شخصية (مثل نوع المتصفح، الجهاز، والصفحات الأكثر زيارة) لتحسين تجربة المستخدم وسرعة الموقع.</p>
-          <h3 class="font-bold text-slate-900">2. ملفات تعريف الارتباط (Cookies) وروابط الإحالة:</h3>
-          <p>يستخدم موقعنا روابط إحالة (Affiliate Links) تابعة لبرامج التسويق بالعمولة مثل برنامج شركاء أمازون (Amazon Associates). عند النقر على زر "اشتري الآن"، يتم توجيهك إلى المتجر المعلن، وقد يستخدم ذلك المتجر ملفات تعريف الارتباط لتتبع عملية الإحالة واحتساب العمولة المستحقة لنا دون أي تأثير على السعر الذي تدفعه.</p>
-          <h3 class="font-bold text-slate-900">3. الروابط الخارجية:</h3>
-          <p>يحتوي الموقع على روابط تؤدي إلى مواقع ومتاجر خارجية. بمجرد مغادرتك لموقع توفيرك، تخضع بياناتك ومشترياتك لسياسة الخصوصية وشروط الاستخدام الخاصة بالمتجر الذي انتقلت إليه.</p>
-          <h3 class="font-bold text-slate-900">4. موافقتك:</h3>
-          <p>باستخدامك لموقع توفيرك، فإنك توافق على بنود سياسة الخصوصية هذه وتحديثاتها المستقبلية.</p>
-        `
-      },
-      terms: {
-        title: "اتفاقية وشروط الاستخدام",
-        body: `
-          <p>يخضع استخدامك لمنصة <strong>توفيرك (Tawfeerak)</strong> للشروط والأحكام التالية، وبتصفحك للموقع فإنك تقر بموافقتك الكاملة عليها:</p>
-          <h3 class="font-bold text-slate-900">1. طبيعة الخدمة وإخلاء المسؤولية:</h3>
-          <p>يعمل موقع توفيرك كوسيط تسويقي يعرض روابط العروض والمنتجات المتاحة على منصات التجارة الإلكترونية الخارجية. كافة عمليات الدفع، الشحن، الضمان، والاستبدال أو الاسترجاع تتم مباشرة بينك وبين المتجر البائع، ولا يتحمل موقع توفيرك أي مسؤولية قانونية أو مالية عن جودة المنتجات أو تأخر الشحن.</p>
-          <h3 class="font-bold text-slate-900">2. دقة الأسعار وتوفر المنتجات:</h3>
-          <p>نبذل قصارى جهدنا لعرض أحدث الأسعار ونسب الخصم بدقة، ومع ذلك فإن الأسعار والعروض على المتاجر الإلكترونية تتغير باستمرار وبشكل لحظي. السعر النهائي والمعتمد هو السعر الظاهر في صفحة الدفع داخل المتجر الأصلي وقت إتمام الطلب.</p>
-          <h3 class="font-bold text-slate-900">3. الإفصاح عن التسويق بالعمولة:</h3>
-          <p>يشارك موقع توفيرك في برامج التسويق بالعمولة؛ مما يعني أننا قد نحصل على عمولة مالية بسيطة عند شرائك لأي منتج عبر الروابط الموجودة في موقعنا، وذلك دون تحميلك أي رسوم أو تكاليف إضافية على الإطلاق.</p>
-          <h3 class="font-bold text-slate-900">4. حقوق الملكية الفكرية:</h3>
-          <p>تصميم الموقع وهويته البرمجية مملوكة لإدارة توفيرك، بينما تعود العلامات التجارية وصور وأسماء المنتجات المعروضة إلى الشركات والمتاجر المالكة لها.</p>
-        `
-      },
-      contact: {
-        title: "اتصل بنا",
-        body: `
-          <p>يسعدنا تواصلك معنا في أي وقت للإجابة عن استفساراتك، استقبال اقتراحاتك حول عروض معينة، أو الإبلاغ عن أي رابط لا يعمل.</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-2">
-            <a href="https://wa.me/201014693386" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition">
-              <span class="text-2xl">💬</span>
-              <div>
-                <div class="font-bold text-emerald-900">تواصل عبر واتساب</div>
-                <div class="text-xs text-emerald-700" dir="ltr">+20 101 469 3386</div>
-              </div>
-            </a>
-            <a href="mailto:egstoredigital@exdonuts.com" class="flex items-center gap-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 transition">
-              <span class="text-2xl">✉️</span>
-              <div>
-                <div class="font-bold text-amber-900">البريد الإلكتروني</div>
-                <div class="text-xs text-amber-700 break-all">egstoredigital@exdonuts.com</div>
-              </div>
-            </a>
-            <a href="https://www.facebook.com/DiscountMarket.Egypt" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl bg-blue-50 border border-blue-200 hover:bg-blue-100 transition">
-              <span class="text-2xl">📘</span>
-              <div>
-                <div class="font-bold text-blue-900">صفحتنا على فيسبوك</div>
-                <div class="text-xs text-blue-700">DiscountMarket.Egypt</div>
-              </div>
-            </a>
-            <a href="https://www.instagram.com/discountmarket.eg" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-3.5 rounded-xl bg-pink-50 border border-pink-200 hover:bg-pink-100 transition">
-              <span class="text-2xl">📸</span>
-              <div>
-                <div class="font-bold text-pink-900">حسابنا على إنستجرام</div>
-                <div class="text-xs text-pink-700">@discountmarket.eg</div>
-              </div>
-            </a>
-          </div>
-          <form onsubmit="sendWhatsAppContact(event)" class="space-y-3 pt-2 border-t border-slate-200">
-            <p class="font-bold text-slate-900">أو أرسل رسالتك مباشرة عبر النموذج:</p>
-            <input id="contactName" type="text" required placeholder="الاسم الكريم" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
-            <textarea id="contactMsg" rows="3" required placeholder="اكتب رسالتك أو رابط المنتج الذي تبحث عن خصم له..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
-            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl transition">إرسال الرسالة عبر واتساب 🚀</button>
-          </form>
-        `
-      }
-    };
-
-    function openPageModal(pageKey) {
-      const page = PAGES_CONTENT[pageKey];
-      if (!page) return;
-      document.getElementById("modalTitle").textContent = page.title;
-      document.getElementById("modalBody").innerHTML = page.body;
-      document.getElementById("infoModal").classList.remove("hidden");
-      document.body.classList.add("overflow-hidden");
-    }
-
-    function closePageModal() {
-      document.getElementById("infoModal").classList.add("hidden");
-      document.body.classList.remove("overflow-hidden");
-    }
-
-    function sendWhatsAppContact(e) {
-      e.preventDefault();
-      const name = document.getElementById("contactName").value.trim();
-      const msg = document.getElementById("contactMsg").value.trim();
-      const text = encodeURIComponent(`مرحباً إدارة متجر توفيرك،\nالاسم: ${name}\nالرسالة: ${msg}`);
-      window.open(`https://wa.me/201014693386?text=${text}`, "_blank", "noopener");
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closePageModal();
-    });
-
+    // دالة تحليل CSV تدعم النصوص متعددة الأسطر وعلامات الاقتباس
     function parseCSV(text) {
       const rows = [];
-      let row = [], cell = "", inQuotes = false;
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
       for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
-        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
-        else if (ch === '"') { inQuotes = !inQuotes; }
-        else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
-        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
-          if (cell || row.length) { row.push(cell.trim()); rows.push(row); row = []; cell = ""; }
-        } else { cell += ch; }
-      }
-      if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
-      return rows;
-    }
+        const char = text[i];
+        const nextChar = text[i + 1];
 
-    function ensureAffiliateTag(url) {
-      if (!url) return "#";
-      try {
-        const u = new URL(url);
-        if (u.hostname.includes("amazon.") && !u.searchParams.has("tag")) {
-          u.searchParams.set("tag", AMAZON_TAG);
-        }
-        return u.toString();
-      } catch {
-        return url;
-      }
-    }
-
-    function mapRowsToProducts(rows) {
-      if (!rows || rows.length <= 1) return [];
-      const headers = rows[0].map(h => h.toLowerCase().trim());
-      const findCol = (names, fallbackIdx) => {
-        const idx = headers.findIndex(h => names.some(n => h.includes(n)));
-        return idx !== -1 ? idx : fallbackIdx;
-      };
-
-      const titleIdx = findCol(["title", "name", "product", "المنتج", "العنوان", "اسم"], 1);
-      const priceIdx = findCol(["price", "السعر"], 2);
-      const oldPriceIdx = findCol(["old_price", "old", "السعر القديم", "قبل"], 3);
-      const imageIdx = findCol(["image", "img", "الصورة", "صورة"], 4);
-      const catIdx = findCol(["category", "cat", "القسم", "التصنيف"], 5);
-      const featIdx = findCol(["features", "desc", "المميزات", "الوصف"], 6);
-      const urlIdx = findCol(["affiliate_url", "url", "link", "الرابط", "رابط"], 7);
-
-      return rows.slice(1).reverse().map((r, i) => {
-        const rawTitle = r[titleIdx] || r.find(c => c && !c.startsWith("http") && isNaN(c)) || "";
-        const rawUrl = r[urlIdx] || r.find(c => c && c.startsWith("http") && !/\.(jpg|jpeg|png|webp|gif)/i.test(c)) || "";
-        const rawImg = r[imageIdx] || r.find(c => c && c.startsWith("http") && /\.(jpg|jpeg|png|webp|gif)|images-amazon|media-amazon/i.test(c)) || "https://via.placeholder.com/400x400?text=No+Image";
-
-        return {
-          id: r[0] || String(i + 1),
-          title: rawTitle,
-          price: r[priceIdx] || "",
-          old_price: r[oldPriceIdx] || "",
-          image: rawImg,
-          category: r[catIdx] || "عروض عامة",
-          features: r[featIdx] ? r[featIdx].split("|").map(f => f.trim()).filter(Boolean) : [],
-          url: ensureAffiliateTag(rawUrl)
-        };
-      }).filter(p => p.title && p.title.length > 1);
-    }
-
-    async function fetchSheetText() {
-      for (const baseUrl of SHEET_URLS) {
-        try {
-          const res = await fetch(baseUrl + "&_cb=" + Date.now(), { cache: "no-store" });
-          if (res.ok) {
-            const text = await res.text();
-            if (text && !text.trim().startsWith("<!DOCTYPE")) return text;
+        if (char === '"') {
+          if (inQuotes && nextChar === '"') {
+            cell += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
           }
-        } catch (e) {
-          console.warn("فشلت المحاولة:", e);
+        } else if (char === ',' && !inQuotes) {
+          row.push(cell.trim());
+          cell = "";
+        } else if ((char === '' || char === '
+') && !inQuotes) {
+          if (char === '' && nextChar === '
+') i++;
+          row.push(cell.trim());
+          if (row.some(item => item !== "")) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += char;
         }
       }
-      throw new Error("تعذر الوصول إلى Google Sheets");
-    }
-
-    async function loadProducts() {
-      try {
-        const csvText = await fetchSheetText();
-        const rows = parseCSV(csvText);
-        allProducts = mapRowsToProducts(rows);
-        renderCategories();
-        renderProducts();
-      } catch (err) {
-        console.error("خطأ في جلب البيانات:", err);
-        document.getElementById("emptyTitle").textContent = "تعذر تحميل العروض حالياً";
-        document.getElementById("emptySub").textContent = "تأكد من تفعيل (النشر على الويب بصيغة CSV) في ملف الشيت ثم أعد تحديث الصفحة.";
-        document.getElementById("emptyState").classList.remove("hidden");
-      } finally {
-        document.getElementById("loader").classList.add("hidden");
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(item => item !== "")) rows.push(row);
       }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.trim());
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = r[idx] || "";
+        });
+        return obj;
+      }).reverse(); // الأحدث أولاً
     }
 
-    function renderCategories() {
-      const bar = document.getElementById("categoriesBar");
-      bar.innerHTML = `<button data-cat="all" class="cat-btn active bg-slate-900 text-white px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">الكل</button>`;
-      const cats = [...new Set(allProducts.map(p => p.category).filter(Boolean))];
-      cats.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.dataset.cat = cat;
-        btn.className = "cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition";
-        btn.textContent = cat;
-        btn.onclick = () => selectCategory(cat, btn);
-        bar.appendChild(btn);
-      });
-      bar.querySelector('[data-cat="all"]').onclick = function() { selectCategory("all", this); };
-    }
+    async function loadProducts(force = false) {
+      const countEl = document.getElementById("dealsCount");
+      if (!GOOGLE_SHEET_CSV_URL) {
+        allProducts = FALLBACK_PRODUCTS;
+        renderProducts();
+        return;
+      }
 
-    function selectCategory(cat, activeBtn) {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => {
-        b.classList.remove("bg-slate-900", "text-white");
-        b.classList.add("bg-slate-100", "text-slate-700");
-      });
-      activeBtn.classList.remove("bg-slate-100", "text-slate-700");
-      activeBtn.classList.add("bg-slate-900", "text-white");
+      try {
+        countEl.textContent = "جاري تحديث العروض...";
+        const cacheBuster = (GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+        const res = await fetch(GOOGLE_SHEET_CSV_URL + cacheBuster);
+        const csvText = await res.text();
+        const parsed = parseCSV(csvText);
+        allProducts = parsed.length > 0 ? parsed : FALLBACK_PRODUCTS;
+      } catch (err) {
+        console.error("Error fetching sheet:", err);
+        allProducts = FALLBACK_PRODUCTS;
+      }
       renderProducts();
     }
 
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
-      const empty = document.getElementById("emptyState");
+      const emptyState = document.getElementById("emptyState");
+      const countEl = document.getElementById("dealsCount");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
 
-      const filtered = allProducts.filter(p => {
-        const matchCat = currentCategory === "all" || p.category === currentCategory;
-        const matchSearch = !query || p.title.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-        return matchCat && matchSearch;
+      const filtered = allProducts.filter(item => {
+        const title = (item.Title || "").toLowerCase();
+        const desc = (item.Description || "").toLowerCase();
+        const store = (item.Store || "");
+        const matchesSearch = !query || title.includes(query) || desc.includes(query);
+        const matchesStore = activeStore === "all" || store.includes(activeStore);
+        return matchesSearch && matchesStore;
       });
 
-      grid.innerHTML = "";
+      countEl.textContent = `العروض المتاحة الآن: ${filtered.length} عرض`;
+
       if (filtered.length === 0) {
-        empty.classList.remove("hidden");
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
         return;
       }
-      empty.classList.add("hidden");
 
-      filtered.forEach(p => {
-        const featuresHTML = p.features.slice(0, 2).map(f => `<li class="truncate">• ${f}</li>`).join("");
-        const card = document.createElement("div");
-        card.className = "bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between";
-        card.innerHTML = `
-          <div>
-            <div class="relative aspect-square bg-white p-3 flex items-center justify-center border-b border-slate-100">
-              <span class="absolute top-2 right-2 bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">${p.category}</span>
-              <img src="${p.image}" alt="${p.title}" loading="lazy" class="max-h-full max-w-full object-contain" />
+      emptyState.classList.add("hidden");
+      grid.innerHTML = filtered.map(item => {
+        const imgUrl = item.Image && item.Image.startsWith("http") ? item.Image : "preview.jpg";
+        const storeName = item.Store || "أمازون مصر";
+        const isNoon = storeName.includes("نون");
+        const badgeColor = isNoon ? "bg-yellow-100 text-yellow-800 border-yellow-300" : "bg-amber-100 text-amber-800 border-amber-300";
+        const btnColor = isNoon ? "bg-yellow-400 hover:bg-yellow-500 text-slate-900" : "bg-amber-500 hover:bg-amber-600 text-brand-dark";
+
+        return `
+          <article class="product-card bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="relative bg-slate-50 h-56 p-4 flex items-center justify-center border-b border-slate-100">
+                <img
+                  src="${imgUrl}"
+                  alt="${item.Title || 'عرض مميز'}"
+                  onerror="this.onerror=null;this.src='preview.jpg';"
+                  class="max-h-48 w-auto object-contain rounded-lg"
+                />
+                <span class="absolute top-3 right-3 text-xs font-extrabold px-3 py-1 rounded-full border ${badgeColor}">
+                  ${storeName}
+                </span>
+              </div>
+
+              <div class="p-5">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-2 line-clamp-2">
+                  ${item.Title || "عرض حصري لفترة محدودة"}
+                </h3>
+                <div class="text-xl font-black text-emerald-600 mb-3">
+                  ${item.Price || "السعر على الموقع"}
+                </div>
+                <div class="desc-list text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  ${item.Description || ""}
+                </div>
+              </div>
             </div>
-            <div class="p-3 sm:p-4">
-              <h3 class="font-bold text-xs sm:text-sm text-slate-800 line-clamp-2 min-h-[2.5rem]">${p.title}</h3>
-              ${featuresHTML ? `<ul class="mt-2 text-[11px] text-slate-500 space-y-0.5">${featuresHTML}</ul>` : ""}
+
+            <div class="px-5 pb-5 pt-2">
+              <a
+                href="${item.AffiliateLink || '#'}"
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="w-full block text-center font-extrabold text-sm sm:text-base py-3 px-4 rounded-xl shadow-sm transition ${btnColor}"
+              >
+                🛒 اطلب العرض الآن من ${storeName}
+              </a>
             </div>
-          </div>
-          <div class="p-3 sm:p-4 pt-0">
-            <div class="flex items-baseline gap-2 mb-3">
-              <span class="text-base sm:text-lg font-extrabold text-emerald-600">${p.price}</span>
-              ${p.old_price ? `<span class="text-xs text-slate-400 line-through">${p.old_price}</span>` : ""}
-            </div>
-            <a href="${p.url}" target="_blank" rel="nofollow sponsored noopener"
-              class="block w-full text-center bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-slate-950 font-extrabold text-xs sm:text-sm py-2.5 rounded-xl transition shadow-sm">
-              شاهد الصور 🛒
-            </a>
-          </div>
+          </article>
         `;
-        grid.appendChild(card);
-      });
+      }).join("");
     }
 
+    // أحداث الفلترة والبحث
     document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-amber-500", "text-brand-dark", "font-bold", "shadow");
+          b.classList.add("bg-white/10", "text-white", "font-semibold");
+        });
+        btn.classList.remove("bg-white/10", "text-white", "font-semibold");
+        btn.classList.add("bg-amber-500", "text-brand-dark", "font-bold", "shadow");
+        activeStore = btn.getAttribute("data-store");
+        renderProducts();
+      });
+    });
+
+    // تحميل أولي + تحديث تلقائي كل 30 ثانية
     loadProducts();
+    setInterval(() => loadProducts(), 30000);
   </script>
 </body>
 </html>
