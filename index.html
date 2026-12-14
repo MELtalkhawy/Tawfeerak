@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>توفيرك | أقوى عروض وتخفيضات أمازون مصر</title>
-  <meta name="description" content="دليلك الذكي للتسوق وتوفير المال — اكتشف أقوى العروض والخصومات الحقيقية محدثة تلقائياً على مدار الساعة." />
+  <title>توفيرك | أقوى العروض والتخفيضات اليومية في مصر</title>
+  <meta name="description" content="دليلك الذكي للتسوق وتوفير المال في مصر — اكتشف أحدث العروض والخصومات الحقيقية في الإلكترونيات والأزياء والمستلزمات اليومية محدثة على مدار الساعة." />
+  <meta name="keywords" content="توفيرك, عروض اليوم, تخفيضات مصر, تسوق اونلاين, خصومات حصرية, الكترونيات, ازياء وموضة" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://tawfeerak-store.vercel.app/" />
 
   <!-- Open Graph / Social Media Link Preview (Facebook, WhatsApp, Telegram) -->
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_EG" />
   <meta property="og:site_name" content="توفيرك للعروض" />
   <meta property="og:url" content="https://tawfeerak-store.vercel.app/" />
-  <meta property="og:title" content="توفيرك | أقوى عروض وتخفيضات أمازون مصر" />
-  <meta property="og:description" content="تابع أقوى العروض والخصومات الحصرية اليومية بروابط شراء مباشرة." />
+  <meta property="og:title" content="توفيرك | أقوى العروض والتخفيضات اليومية في مصر" />
+  <meta property="og:description" content="تابع أقوى العروض والخصومات الحصرية اليومية بروابط مباشرة وتفاصيل كاملة." />
   <meta property="og:image" content="https://tawfeerak-store.vercel.app/preview.jpg" />
   <meta property="og:image:secure_url" content="https://tawfeerak-store.vercel.app/preview.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -20,9 +24,28 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="توفيرك | أقوى عروض وتخفيضات أمازون مصر" />
-  <meta name="twitter:description" content="تابع أقوى العروض والخصومات الحصرية اليومية بروابط شراء مباشرة." />
+  <meta name="twitter:title" content="توفيرك | أقوى العروض والتخفيضات اليومية في مصر" />
+  <meta name="twitter:description" content="تابع أقوى العروض والخصومات الحصرية اليومية بروابط مباشرة وتفاصيل كاملة." />
   <meta name="twitter:image" content="https://tawfeerak-store.vercel.app/preview.jpg" />
+
+  <!-- Structured Data (JSON-LD WebSite & SearchAction for Google SEO) -->
+  <script type="application/ld+json" id="websiteSchema">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "توفيرك للعروض",
+    "alternateName": "Tawfeerak Store",
+    "url": "https://tawfeerak-store.vercel.app/",
+    "inLanguage": "ar",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://tawfeerak-store.vercel.app/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <!-- Dynamic Product ItemList Schema injected by JS -->
+  <script type="application/ld+json" id="productsSchema">{}</script>
 
   <!-- Google Fonts: Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,25 +101,26 @@
   <!-- Header -->
   <header class="bg-gradient-to-l from-brand-dark via-brand-navy to-brand-dark text-white shadow-lg sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+      <a href="#all" onclick="resetFilters(); return false;" class="flex items-center gap-3">
         <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-brand-dark font-black text-2xl shadow-md">
           %
         </div>
         <div>
-          <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">توفيرك <span class="text-amber-400">للعروض</span></h1>
-          <p class="text-xs text-slate-300">أقوى التخفيضات والصفقات المميزة لحظة بلحظة</p>
+          <span class="block text-xl sm:text-2xl font-black tracking-tight text-white">توفيرك <span class="text-amber-400">للعروض</span></span>
+          <span class="block text-xs text-slate-300">أقوى التخفيضات والصفقات المميزة لحظة بلحظة</span>
         </div>
-      </div>
+      </a>
 
       <!-- Search Box -->
       <div class="w-full sm:w-80 md:w-96 relative">
+        <label for="searchInput" class="sr-only">ابحث عن منتج أو قسم</label>
         <input
-          type="text"
+          type="search"
           id="searchInput"
-          placeholder="ابحث بالاسم، القسم، المواصفات أو SKU..."
+          placeholder="ابحث بالاسم، القسم، أو المواصفات..."
           class="w-full bg-white/10 border border-white/20 text-white placeholder-slate-300 rounded-xl py-2.5 pr-4 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white/15 transition"
         />
-        <svg class="w-5 h-5 text-slate-300 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 text-slate-300 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </div>
@@ -111,12 +135,12 @@
           <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold px-3 py-1 rounded-full">
             تحديث تلقائي مستمر على مدار 24 ساعة
           </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-snug">
             وفّر فلوسك مع أقوى الصفقات اليومية المختارة بعناية
-          </h2>
+          </h1>
         </div>
 
-        <!-- Quick Special Filters (الأكثر مبيعاً / وصل حديثاً) -->
+        <!-- Quick Special Filters (K: الأكثر مبيعاً / L: وصل حديثاً) -->
         <div class="flex flex-wrap items-center justify-center gap-2">
           <button id="btnBestSeller" onclick="toggleBadgeFilter('bestseller')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-amber-400/40 bg-white/5 hover:bg-white/15 text-amber-300 transition">
             🔥 الأكثر مبيعاً
@@ -128,31 +152,31 @@
       </div>
 
       <!-- Main Categories Bar (C: القسم الرئيسي) -->
-      <div class="pt-2 border-t border-white/10">
+      <nav aria-label="الأقسام الرئيسية" class="pt-2 border-t border-white/10">
         <div class="flex flex-wrap items-center gap-2" id="mainCategoriesBar">
           <button onclick="setMainCategory('all')" class="bg-amber-500 text-brand-dark font-bold px-4 py-2 rounded-xl text-sm shadow transition">
             كل الأقسام
           </button>
         </div>
-      </div>
+      </nav>
 
       <!-- Subcategories Bar (D: القسم الفرعي) -->
-      <div id="subCategoriesWrapper" class="hidden pt-1">
+      <nav id="subCategoriesWrapper" aria-label="الأقسام الفرعية" class="hidden pt-1">
         <div class="flex flex-wrap items-center gap-2" id="subCategoriesBar"></div>
-      </div>
+      </nav>
     </div>
   </section>
 
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
-    <!-- Status / Counter Bar -->
-    <div class="flex items-center justify-between mb-6">
+    <!-- Breadcrumb & Counter Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
       <div class="flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
         <span id="dealsCount" class="text-sm font-bold text-slate-600">جاري تحميل المنتجات...</span>
       </div>
       <button onclick="loadProducts()" class="text-xs font-bold text-brand-navy hover:text-amber-600 flex items-center gap-1 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
         تحديث القائمة
@@ -160,9 +184,9 @@
     </div>
 
     <!-- Products Grid -->
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Cards injected dynamically from Google Sheets -->
-    </div>
+    <section aria-label="قائمة المنتجات" id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards injected dynamically from Google Sheets (Columns B to T) -->
+    </section>
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
@@ -175,18 +199,18 @@
   </main>
 
   <!-- Product Details Modal (O: الوصف التفصيلي + P: المواصفات + Q: slug + R/S: SEO) -->
-  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeProductModal()">
+  <div id="productModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeProductModal()">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 relative my-8 max-h-[90vh] overflow-y-auto">
-      <button onclick="closeProductModal()" class="sticky top-0 float-left w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold z-10">✕</button>
+      <button onclick="closeProductModal()" aria-label="إغلاق" class="sticky top-0 float-left w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold z-10">✕</button>
       <div id="productModalContent"></div>
     </div>
   </div>
 
   <!-- Info Modal (About, Privacy, Terms, Contact) -->
-  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+  <div id="infoModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
     <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200 relative">
-      <button onclick="closeModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
-      <h3 id="modalTitle" class="text-xl font-black text-brand-dark mb-3"></h3>
+      <button onclick="closeModal()" aria-label="إغلاق" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      <h2 id="modalTitle" class="text-xl font-black text-brand-dark mb-3"></h2>
       <div id="modalBody" class="text-sm text-slate-600 leading-relaxed space-y-2"></div>
     </div>
   </div>
@@ -194,7 +218,7 @@
   <!-- Footer -->
   <footer class="bg-brand-dark text-slate-300 border-t border-slate-800 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center space-y-4">
-      <div class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-bold text-amber-400">
+      <nav aria-label="روابط الموقع" class="flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-bold text-amber-400">
         <button onclick="openModal('about')" class="hover:underline">من نحن</button>
         <span class="text-slate-600">|</span>
         <button onclick="openModal('privacy')" class="hover:underline">سياسة الخصوصية</button>
@@ -202,27 +226,32 @@
         <button onclick="openModal('terms')" class="hover:underline">الشروط والأحكام</button>
         <span class="text-slate-600">|</span>
         <button onclick="openModal('contact')" class="hover:underline">تواصل معنا</button>
-      </div>
+      </nav>
       <p class="text-sm font-bold text-white">توفيرك للعروض — بوابتك الذكية للتسوق الموفر في مصر</p>
       <p class="text-xs text-slate-400 max-w-3xl mx-auto">
-        إفصاح التسويق بالعمولة: بصفتنا شركاء تسويق بالعمولة في برنامج Amazon Associates، قد نحصل على عمولة بسيطة من عمليات الشراء المؤهلة دون أي تكلفة إضافية على المشتري.
+        إفصاح التسويق بالعمولة: قد نحصل على عمولة بسيطة من عمليات الشراء المؤهلة عبر الروابط المرفقة دون أي تكلفة إضافية على المشتري.
       </p>
     </div>
   </footer>
 
   <script>
-    // رابط شيت المنتجات المنشور بصيغة CSV
+    // =========================================================================
+    // ضع رابط CSV المنشور لورقة "المنتجات_B_T" من Google Sheets هنا
+    // =========================================================================
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUM25D8RgQVEmyMoIkMoitGLsnbv6FsVARL32uEc7xOA10uiuoX1BQ30Kng8mWkp96MUOIFtL8ZYk0/pub?gid=0&single=true&output=csv";
     const AMAZON_TAG = "discountm0f7c-21";
 
     let allProducts = [];
     let activeMainCategory = "all";
     let activeSubCategory = "all";
-    let activeBadge = "all"; // 'all' | 'bestseller' | 'new'
+    let activeBadge = "all";
 
     const DEFAULT_SEO = {
       title: document.title,
-      description: document.querySelector('meta[name="description"]').getAttribute("content")
+      description: document.querySelector('meta[name="description"]').getAttribute("content"),
+      keywords: document.querySelector('meta[name="keywords"]').getAttribute("content"),
+      url: "https://tawfeerak-store.vercel.app/",
+      image: "https://tawfeerak-store.vercel.app/preview.jpg"
     };
 
     const PAGES_CONTENT = {
@@ -303,9 +332,8 @@
 
       if (rows.length < 2) return [];
 
-      // قراءة الأعمدة حسب ترتيب A إلى T مع دعم المطابقة بالاسم أو بالترتيب
+      // قراءة الأعمدة من B (r[1]) إلى T (r[19]) بالضبط كما حدد المستخدم
       return rows.slice(1).map((r, idx) => {
-        const sku = (r[0] || "").trim();             // A: SKU
         const name = (r[1] || "").trim();            // B: اسم المنتج
         const mainCat = (r[2] || "").trim();         // C: القسم الرئيسي
         const subCat = (r[3] || "").trim();          // D: القسم الفرعي
@@ -321,14 +349,12 @@
         const shortDesc = (r[13] || "").trim();      // N: الوصف المختصر
         const longDesc = (r[14] || "").trim();       // O: الوصف التفصيلي
         const specs = (r[15] || "").trim();          // P: المواصفات
-        const slug = (r[16] || sku || `prod-${idx}`).trim(); // Q: slug
+        const slug = (r[16] || `product-${idx + 1}`).trim(); // Q: slug
         const metaTitle = (r[17] || "").trim();      // R: meta_title
         const metaDesc = (r[18] || "").trim();       // S: meta_description
         const tags = (r[19] || "").trim();           // T: tags
-        const extraLink = (r[20] || "").trim();      // U: رابط الشراء المباشر إن وُجد في عمود إضافي
 
         return {
-          sku,
           name,
           mainCat,
           subCat,
@@ -347,27 +373,28 @@
           slug,
           metaTitle,
           metaDesc,
-          tags,
-          extraLink
+          tags
         };
       }).filter(item => {
         if (!item.name) return false;
-        // إخفاء المنتجات غير النشطة أو المحذوفة إذا تم تحديد الحالة
         const st = item.status.toLowerCase();
         if (["غير نشط", "مخفي", "مسودة", "inactive", "draft", "hidden"].includes(st)) return false;
         return true;
       }).reverse();
     }
 
-    function getProductLink(item) {
-      // البحث عن رابط خارجي في extraLink أو tags أو slug إن كان رابطاً
-      const candidates = [item.extraLink, item.tags, item.slug];
-      for (const c of candidates) {
-        if (c && (c.startsWith("http://") || c.startsWith("https://"))) {
-          if (c.includes("amazon.eg") && !c.includes("tag=")) {
-            return c + (c.includes("?") ? "&" : "?") + "tag=" + AMAZON_TAG;
+    function extractExternalLink(item) {
+      // استخراج رابط المنتج الخارجي من tags (T) أو slug (Q)
+      const candidates = [item.tags, item.slug];
+      for (const field of candidates) {
+        if (!field) continue;
+        const match = field.match(/https?:\/\/[^\s,]+/);
+        if (match) {
+          let url = match[0];
+          if (url.includes("amazon.eg") && !url.includes("tag=")) {
+            url += (url.includes("?") ? "&" : "?") + "tag=" + AMAZON_TAG;
           }
-          return c;
+          return url;
         }
       }
       return null;
@@ -379,6 +406,62 @@
         return `${val} ${currency}`;
       }
       return val;
+    }
+
+    function updateSEO(meta = {}) {
+      const title = meta.title || DEFAULT_SEO.title;
+      const description = meta.description || DEFAULT_SEO.description;
+      const keywords = meta.keywords || DEFAULT_SEO.keywords;
+      const image = meta.image || DEFAULT_SEO.image;
+      const url = meta.url || DEFAULT_SEO.url;
+
+      document.title = title;
+      document.querySelector('meta[name="description"]').setAttribute("content", description);
+      document.querySelector('meta[name="keywords"]').setAttribute("content", keywords);
+      document.querySelector('meta[property="og:title"]').setAttribute("content", title);
+      document.querySelector('meta[property="og:description"]').setAttribute("content", description);
+      document.querySelector('meta[property="og:image"]').setAttribute("content", image);
+      document.querySelector('meta[property="og:url"]').setAttribute("content", url);
+      document.querySelector('meta[name="twitter:title"]').setAttribute("content", title);
+      document.querySelector('meta[name="twitter:description"]').setAttribute("content", description);
+      document.querySelector('meta[name="twitter:image"]').setAttribute("content", image);
+    }
+
+    function injectStructuredData(products) {
+      const schemaEl = document.getElementById("productsSchema");
+      if (!schemaEl || !products.length) return;
+
+      const itemList = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "عروض ومنتجات توفيرك",
+        "numberOfItems": products.length,
+        "itemListElement": products.slice(0, 30).map((p, index) => {
+          const numericPrice = parseFloat(String(p.price).replace(/[^0-9.]/g, ""));
+          const isAvailable = !(p.quantity !== "" && Number(p.quantity) <= 0);
+          return {
+            "@type": "ListItem",
+            "position": index + 1,
+            "item": {
+              "@type": "Product",
+              "name": p.name,
+              "description": p.metaDesc || p.shortDesc || p.name,
+              "image": p.image && p.image.startsWith("http") ? p.image : DEFAULT_SEO.image,
+              "category": p.mainCat || "عروض",
+              "url": `${DEFAULT_SEO.url}#${encodeURIComponent(p.slug)}`,
+              ...(numericPrice ? {
+                "offers": {
+                  "@type": "Offer",
+                  "priceCurrency": "EGP",
+                  "price": numericPrice,
+                  "availability": isAvailable ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+                }
+              } : {})
+            }
+          };
+        })
+      };
+      schemaEl.textContent = JSON.stringify(itemList);
     }
 
     function renderCategoryBars() {
@@ -396,7 +479,7 @@
         return `<button onclick="setMainCategory('${cat.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-sm transition ${activeClass}">${label}</button>`;
       }).join("");
 
-      // D: القسم الفرعي بناءً على القسم الرئيسي المختار
+      // D: القسم الفرعي
       const relevantProducts = activeMainCategory === "all"
         ? allProducts
         : allProducts.filter(p => p.mainCat === activeMainCategory);
@@ -422,6 +505,14 @@
       activeSubCategory = "all";
       renderCategoryBars();
       renderProducts();
+      if (cat !== "all") {
+        updateSEO({
+          title: `عروض ${cat} | توفيرك للعروض`,
+          description: `تصفح أحدث العروض والتخفيضات في قسم ${cat} بأفضل الأسعار في مصر.`
+        });
+      } else {
+        updateSEO();
+      }
     }
 
     function setSubCategory(sub) {
@@ -454,42 +545,50 @@
       toggleBadgeFilter("all");
       renderCategoryBars();
       renderProducts();
+      updateSEO();
     }
 
     function openProductModal(slug) {
       const item = allProducts.find(p => p.slug === slug);
       if (!item) return;
 
-      // R: meta_title & S: meta_description & Q: slug
-      if (item.metaTitle) document.title = item.metaTitle;
-      if (item.metaDesc) {
-        document.querySelector('meta[name="description"]').setAttribute("content", item.metaDesc);
-      }
+      const imgUrl = item.image && item.image.startsWith("http") ? item.image : DEFAULT_SEO.image;
+      const productUrl = `${DEFAULT_SEO.url}#${encodeURIComponent(item.slug)}`;
+      const cleanTags = item.tags ? item.tags.replace(/https?:\/\/[^\s,]+/g, "").replace(/^,|,$/g, "").trim() : "";
+
+      // R: meta_title | S: meta_description | T: tags | Q: slug
+      updateSEO({
+        title: item.metaTitle || `${item.name} | توفيرك للعروض`,
+        description: item.metaDesc || item.shortDesc || item.name,
+        keywords: cleanTags || `${item.mainCat}, ${item.subCat}, توفيرك`,
+        image: imgUrl,
+        url: productUrl
+      });
+
       if (item.slug && !item.slug.startsWith("http")) {
         history.replaceState(null, "", "#" + encodeURIComponent(item.slug));
       }
 
-      const imgUrl = item.image && item.image.startsWith("http") ? item.image : "preview.jpg";
-      const externalUrl = getProductLink(item);
+      const externalUrl = extractExternalLink(item);
       const isOutOfStock = item.quantity !== "" && Number(item.quantity) <= 0;
 
       const specsHtml = item.specs
         ? `<div class="mt-4 bg-slate-50 rounded-xl p-4 border border-slate-200">
-             <h4 class="font-extrabold text-slate-900 text-sm mb-2">المواصفات الفنية:</h4>
+             <h3 class="font-extrabold text-slate-900 text-sm mb-2">المواصفات:</h3>
              <ul class="list-disc pr-5 space-y-1 text-xs sm:text-sm text-slate-700">
                ${item.specs.split("|").map(s => `<li>${s.trim()}</li>`).join("")}
              </ul>
            </div>`
         : "";
 
-      const tagsHtml = item.tags && !item.tags.startsWith("http")
+      const tagsHtml = cleanTags
         ? `<div class="mt-4 flex flex-wrap gap-1.5">
-             ${item.tags.split(",").map(t => `<span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">#${t.trim()}</span>`).join("")}
+             ${cleanTags.split(",").filter(Boolean).map(t => `<span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">#${t.trim()}</span>`).join("")}
            </div>`
         : "";
 
       document.getElementById("productModalContent").innerHTML = `
-        <div class="space-y-4">
+        <article class="space-y-4">
           <div class="bg-slate-50 rounded-xl p-4 flex items-center justify-center border border-slate-100">
             <img src="${imgUrl}" alt="${item.name}" onerror="this.onerror=null;this.src='preview.jpg';" class="max-h-64 w-auto object-contain rounded-lg" />
           </div>
@@ -497,16 +596,15 @@
           <div class="flex flex-wrap items-center gap-2 text-xs">
             ${item.mainCat ? `<span class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-full">${item.mainCat}</span>` : ""}
             ${item.subCat ? `<span class="bg-slate-100 text-slate-700 font-bold px-3 py-1 rounded-full">${item.subCat}</span>` : ""}
-            ${item.sku ? `<span class="text-slate-400 font-mono">SKU: ${item.sku}</span>` : ""}
             ${item.deliveryType ? `<span class="bg-blue-50 text-blue-700 font-bold px-2.5 py-1 rounded-full">🚚 ${item.deliveryType}</span>` : ""}
           </div>
 
-          <h3 class="text-xl font-black text-slate-900 leading-snug">${item.name}</h3>
+          <h2 class="text-xl font-black text-slate-900 leading-snug">${item.name}</h2>
 
           <div class="flex flex-wrap items-baseline gap-3">
             ${item.price ? `<span class="text-2xl font-black text-emerald-600">${formatPrice(item.price, item.currency)}</span>` : ""}
             ${item.oldPrice ? `<span class="text-base text-slate-400 line-through font-semibold">${formatPrice(item.oldPrice, item.currency)}</span>` : ""}
-            ${item.quantity ? `<span class="text-xs font-bold ${isOutOfStock ? 'text-red-600' : 'text-slate-500'}">(${isOutOfStock ? 'نفدت الكمية' : 'الكمية المتاحة: ' + item.quantity})</span>` : ""}
+            ${item.quantity ? `<span class="text-xs font-bold ${isOutOfStock ? 'text-red-600' : 'text-slate-500'}">(${isOutOfStock ? 'نفدت الكمية' : 'الكمية: ' + item.quantity})</span>` : ""}
           </div>
 
           ${item.shortDesc ? `<p class="text-sm font-semibold text-slate-700 bg-amber-50/60 p-3 rounded-xl border border-amber-100">${item.shortDesc}</p>` : ""}
@@ -523,7 +621,7 @@
               </a>
             </div>
           ` : ""}
-        </div>
+        </article>
       `;
 
       document.getElementById("productModal").classList.remove("hidden");
@@ -531,8 +629,7 @@
 
     function closeProductModal() {
       document.getElementById("productModal").classList.add("hidden");
-      document.title = DEFAULT_SEO.title;
-      document.querySelector('meta[name="description"]').setAttribute("content", DEFAULT_SEO.description);
+      updateSEO();
       history.replaceState(null, "", window.location.pathname);
     }
 
@@ -543,10 +640,18 @@
         const res = await fetch(GOOGLE_SHEET_CSV_URL + "&t=" + Date.now());
         const csvText = await res.text();
         allProducts = parseCSV(csvText);
+        injectStructuredData(allProducts);
         renderCategoryBars();
         renderProducts();
 
-        // فتح المنتج تلقائياً إذا كان الرابط يحتوي على #slug
+        // دعم البحث المباشر من URL (?q=...) لـ SEO SearchAction
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get("q")) {
+          document.getElementById("searchInput").value = urlParams.get("q");
+          renderProducts();
+        }
+
+        // فتح المنتج تلقائياً عبر #slug
         if (window.location.hash && window.location.hash.length > 1) {
           const targetSlug = decodeURIComponent(window.location.hash.substring(1));
           const found = allProducts.find(p => p.slug === targetSlug);
@@ -573,7 +678,6 @@
           (activeBadge === "new" && item.newArrival);
 
         const searchable = [
-          item.sku,
           item.name,
           item.mainCat,
           item.subCat,
@@ -597,10 +701,10 @@
       emptyState.classList.add("hidden");
       grid.innerHTML = filtered.map(item => {
         const imgUrl = item.image && item.image.startsWith("http") ? item.image : "preview.jpg";
-        const externalUrl = getProductLink(item);
+        const externalUrl = extractExternalLink(item);
         const isOutOfStock = item.quantity !== "" && Number(item.quantity) <= 0;
 
-        const shortList = item.shortDesc
+        const shortText = item.shortDesc && item.shortDesc !== item.name
           ? `<p class="text-xs sm:text-sm text-slate-600 line-clamp-2 mb-2">${item.shortDesc}</p>`
           : "";
 
@@ -615,16 +719,17 @@
                 <img
                   src="${imgUrl}"
                   alt="${item.name}"
+                  loading="lazy"
                   onerror="this.onerror=null;this.src='preview.jpg';"
                   class="max-h-48 w-auto object-contain rounded-lg"
                 />
-                <!-- القسم الرئيسي والفرعي -->
+                <!-- القسم الرئيسي والفرعي (C & D) -->
                 <div class="absolute top-3 right-3 flex flex-col gap-1 items-start">
                   ${item.mainCat ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border bg-amber-100 text-amber-800 border-amber-300">${item.mainCat}</span>` : ""}
                   ${item.subCat ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${item.subCat}</span>` : ""}
                 </div>
 
-                <!-- شارات الأكثر مبيعاً / وصل حديثاً -->
+                <!-- شارات الأكثر مبيعاً / وصل حديثاً (K & L) -->
                 <div class="absolute top-3 left-3 flex flex-col gap-1 items-end">
                   ${item.bestSeller ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-600 text-white shadow-sm">🔥 الأكثر مبيعاً</span>` : ""}
                   ${item.newArrival ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow-sm">✨ وصل حديثاً</span>` : ""}
@@ -635,22 +740,22 @@
 
               <div class="p-5">
                 <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
-                  <span>${item.sku ? `SKU: ${item.sku}` : ""}</span>
+                  <span>${item.subCat || item.mainCat || ""}</span>
                   <span class="${isOutOfStock ? 'text-red-500 font-bold' : 'text-emerald-600 font-semibold'}">
                     ${isOutOfStock ? 'نفدت الكمية' : (item.status || 'متوفر')}
                   </span>
                 </div>
 
-                <h3 onclick="openProductModal('${item.slug.replace(/'/g, "\\'")}')" class="cursor-pointer hover:text-amber-600 text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-2 line-clamp-2 transition">
+                <h2 onclick="openProductModal('${item.slug.replace(/'/g, "\\'")}')" class="cursor-pointer hover:text-amber-600 text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-2 line-clamp-2 transition">
                   ${item.name}
-                </h3>
+                </h2>
 
                 <div class="flex items-baseline gap-2.5 mb-3">
                   ${item.price ? `<span class="text-xl font-black text-emerald-600">${formatPrice(item.price, item.currency)}</span>` : ""}
                   ${item.oldPrice ? `<span class="text-sm text-slate-400 line-through font-semibold">${formatPrice(item.oldPrice, item.currency)}</span>` : ""}
                 </div>
 
-                ${shortList}
+                ${shortText}
                 <div class="desc-list text-xs sm:text-sm text-slate-600 leading-relaxed">
                   ${specsPreview}
                 </div>
