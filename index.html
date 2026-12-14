@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>توفيرك | أقوى العروض والتخفيضات اليومية في مصر</title>
-  <meta name="description" content="دليلك الذكي للتسوق وتوفير المال في مصر — اكتشف أحدث العروض والخصومات الحقيقية في الإلكترونيات والأزياء والمستلزمات اليومية محدثة على مدار الساعة." />
-  <meta name="keywords" content="توفيرك, عروض اليوم, تخفيضات مصر, تسوق اونلاين, خصومات حصرية, الكترونيات, ازياء وموضة" />
+  <meta name="description" content="دليلك الذكي للتسوق وتوفير المال في مصر — اكتشف أحدث العروض والخصومات الحقيقية في الإلكترونيات والأزياء والساعات والمستلزمات المنزلية محدثة على مدار الساعة." />
+  <meta name="keywords" content="توفيرك, عروض اليوم, تخفيضات مصر, تسوق اونلاين, خصومات حصرية, إلكترونيات, أزياء وموضة, سماعات لاسلكية, أحذية, المنازل والمطبخ, العناية والجمال" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://tawfeerak-store.vercel.app/" />
 
@@ -44,7 +44,6 @@
     }
   }
   </script>
-  <!-- Dynamic Product ItemList Schema injected by JS -->
   <script type="application/ld+json" id="productsSchema">{}</script>
 
   <!-- Google Fonts: Cairo -->
@@ -117,7 +116,7 @@
         <input
           type="search"
           id="searchInput"
-          placeholder="ابحث بالاسم، القسم، أو المواصفات..."
+          placeholder="ابحث بالاسم، القسم، المواصفات أو SKU..."
           class="w-full bg-white/10 border border-white/20 text-white placeholder-slate-300 rounded-xl py-2.5 pr-4 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white/15 transition"
         />
         <svg class="w-5 h-5 text-slate-300 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -169,7 +168,6 @@
 
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
-    <!-- Breadcrumb & Counter Bar -->
     <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
       <div class="flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -185,7 +183,7 @@
 
     <!-- Products Grid -->
     <section aria-label="قائمة المنتجات" id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Cards injected dynamically from Google Sheets (Columns B to T) -->
+      <!-- Cards injected dynamically -->
     </section>
 
     <!-- Empty State -->
@@ -198,7 +196,7 @@
     </div>
   </main>
 
-  <!-- Product Details Modal (O: الوصف التفصيلي + P: المواصفات + Q: slug + R/S: SEO) -->
+  <!-- Product Details Modal -->
   <div id="productModal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeProductModal()">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 relative my-8 max-h-[90vh] overflow-y-auto">
       <button onclick="closeProductModal()" aria-label="إغلاق" class="sticky top-0 float-left w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold z-10">✕</button>
@@ -236,7 +234,7 @@
 
   <script>
     // =========================================================================
-    // ضع رابط CSV المنشور لورقة "المنتجات_B_T" من Google Sheets هنا
+    // رابط CSV المنشور من Google Sheets (يدعم تلقائياً ورقة "المنتجات" A-U أو "الورقة 1")
     // =========================================================================
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUM25D8RgQVEmyMoIkMoitGLsnbv6FsVARL32uEc7xOA10uiuoX1BQ30Kng8mWkp96MUOIFtL8ZYk0/pub?gid=0&single=true&output=csv";
     const AMAZON_TAG = "discountm0f7c-21";
@@ -295,6 +293,14 @@
       return ["نعم", "yes", "true", "1", "✓", "active", "نشط", "متاح"].includes(v);
     }
 
+    function normalizeMainCategory(cat) {
+      if (!cat) return "";
+      const c = cat.trim();
+      if (c === "سماعات لاسلكية") return "إلكترونيات";
+      if (["أحذية", "شنط ومحافظ", "ساعات وأزياء"].includes(c)) return "أزياء وموضة";
+      return c;
+    }
+
     function parseCSV(text) {
       const rows = [];
       let row = [];
@@ -332,49 +338,95 @@
 
       if (rows.length < 2) return [];
 
-      // قراءة الأعمدة من B (r[1]) إلى T (r[19]) بالضبط كما حدد المستخدم
-      return rows.slice(1).map((r, idx) => {
-        const name = (r[1] || "").trim();            // B: اسم المنتج
-        const mainCat = (r[2] || "").trim();         // C: القسم الرئيسي
-        const subCat = (r[3] || "").trim();          // D: القسم الفرعي
-        const price = (r[4] || "").trim();           // E: السعر
-        const currency = (r[5] || "ج.م").trim();     // F: العملة
-        const oldPrice = (r[6] || "").trim();        // G: السعر قبل الخصم
-        const quantity = (r[7] || "").trim();        // H: الكمية
-        const status = (r[8] || "").trim();          // I: الحالة
-        const deliveryType = (r[9] || "").trim();    // J: نوع التسليم
-        const bestSeller = (r[10] || "").trim();     // K: الأكثر مبيعاً
-        const newArrival = (r[11] || "").trim();     // L: وصل حديثاً
-        const image = (r[12] || "").trim();          // M: رابط الصورة
-        const shortDesc = (r[13] || "").trim();      // N: الوصف المختصر
-        const longDesc = (r[14] || "").trim();       // O: الوصف التفصيلي
-        const specs = (r[15] || "").trim();          // P: المواصفات
-        const slug = (r[16] || `product-${idx + 1}`).trim(); // Q: slug
-        const metaTitle = (r[17] || "").trim();      // R: meta_title
-        const metaDesc = (r[18] || "").trim();       // S: meta_description
-        const tags = (r[19] || "").trim();           // T: tags
+      // اكتشاف تلقائي لهيكل الأعمدة: هل هو الهيكل الجديد (A-U / B-T) أم الهيكل الخام القديم (id, title, price...)
+      const headers = rows[0].map(h => h.trim().toLowerCase());
+      const isRawSchema = headers[0] === "id" && headers[1] === "title";
 
-        return {
-          name,
-          mainCat,
-          subCat,
-          price,
-          currency,
-          oldPrice,
-          quantity,
-          status,
-          deliveryType,
-          bestSeller: isTruthyFlag(bestSeller),
-          newArrival: isTruthyFlag(newArrival),
-          image,
-          shortDesc,
-          longDesc,
-          specs,
-          slug,
-          metaTitle,
-          metaDesc,
-          tags
-        };
+      return rows.slice(1).map((r, idx) => {
+        if (isRawSchema) {
+          // الهيكل الخام في الورقة 1: id(0), title(1), price(2), old_price(3), image(4), category(5), features(6), affiliate_url(7)
+          const name = (r[1] || "").trim();
+          const rawCat = (r[5] || "").trim();
+          const mainCat = normalizeMainCategory(rawCat);
+          const subCat = rawCat;
+          const price = (r[2] || "").replace(/ج\.م/g, "").trim();
+          const oldPrice = (r[3] || "").replace(/ج\.م/g, "").trim();
+          const image = (r[4] || "").trim();
+          const specs = (r[6] || "").trim();
+          const affiliateUrl = (r[7] || "").trim();
+          const slug = `product-${idx + 1}`;
+
+          return {
+            sku: `TWF-${String(idx + 1).padStart(4, "0")}`,
+            name,
+            mainCat,
+            subCat,
+            price,
+            currency: "ج.م",
+            oldPrice,
+            quantity: "10",
+            status: "متوفر",
+            deliveryType: "توصيل سريع",
+            bestSeller: Boolean(oldPrice),
+            newArrival: true,
+            image,
+            shortDesc: name,
+            longDesc: specs,
+            specs,
+            slug,
+            metaTitle: `${name} | توفيرك للعروض`,
+            metaDesc: `اكتشف صور ومواصفات ${name} بأفضل عرض متاح على توفيرك.`,
+            tags: rawCat,
+            affiliateUrl
+          };
+        } else {
+          // الهيكل الاحترافي الكامل (A: SKU, B: اسم المنتج ... T: tags, U: affiliate_url)
+          const sku = (r[0] || `TWF-${String(idx + 1).padStart(4, "0")}`).trim();
+          const name = (r[1] || "").trim();            // B: اسم المنتج
+          const mainCat = (r[2] || "").trim();         // C: القسم الرئيسي
+          const subCat = (r[3] || "").trim();          // D: القسم الفرعي
+          const price = (r[4] || "").trim();           // E: السعر
+          const currency = (r[5] || "ج.م").trim();     // F: العملة
+          const oldPrice = (r[6] || "").trim();        // G: السعر قبل الخصم
+          const quantity = (r[7] || "").trim();        // H: الكمية
+          const status = (r[8] || "").trim();          // I: الحالة
+          const deliveryType = (r[9] || "").trim();    // J: نوع التسليم
+          const bestSeller = (r[10] || "").trim();     // K: الأكثر مبيعاً
+          const newArrival = (r[11] || "").trim();     // L: وصل حديثاً
+          const image = (r[12] || "").trim();          // M: رابط الصورة
+          const shortDesc = (r[13] || "").trim();      // N: الوصف المختصر
+          const longDesc = (r[14] || "").trim();       // O: الوصف التفصيلي
+          const specs = (r[15] || "").trim();          // P: المواصفات
+          const slug = (r[16] || `product-${idx + 1}`).trim(); // Q: slug
+          const metaTitle = (r[17] || "").trim();      // R: meta_title
+          const metaDesc = (r[18] || "").trim();       // S: meta_description
+          const tags = (r[19] || "").trim();           // T: tags
+          const affiliateUrl = (r[20] || "").trim();   // U: affiliate_url
+
+          return {
+            sku,
+            name,
+            mainCat,
+            subCat,
+            price,
+            currency,
+            oldPrice,
+            quantity,
+            status,
+            deliveryType,
+            bestSeller: isTruthyFlag(bestSeller),
+            newArrival: isTruthyFlag(newArrival),
+            image,
+            shortDesc,
+            longDesc,
+            specs,
+            slug,
+            metaTitle,
+            metaDesc,
+            tags,
+            affiliateUrl
+          };
+        }
       }).filter(item => {
         if (!item.name) return false;
         const st = item.status.toLowerCase();
@@ -384,8 +436,7 @@
     }
 
     function extractExternalLink(item) {
-      // استخراج رابط المنتج الخارجي من tags (T) أو slug (Q)
-      const candidates = [item.tags, item.slug];
+      const candidates = [item.affiliateUrl, item.tags, item.slug];
       for (const field of candidates) {
         if (!field) continue;
         const match = field.match(/https?:\/\/[^\s,]+/);
@@ -444,6 +495,7 @@
             "position": index + 1,
             "item": {
               "@type": "Product",
+              "sku": p.sku,
               "name": p.name,
               "description": p.metaDesc || p.shortDesc || p.name,
               "image": p.image && p.image.startsWith("http") ? p.image : DEFAULT_SEO.image,
@@ -469,7 +521,6 @@
       const subWrapper = document.getElementById("subCategoriesWrapper");
       const subBar = document.getElementById("subCategoriesBar");
 
-      // C: القسم الرئيسي
       const mainCats = ["all", ...new Set(allProducts.map(p => p.mainCat).filter(Boolean))];
       mainBar.innerHTML = mainCats.map(cat => {
         const label = cat === "all" ? "كل الأقسام" : cat;
@@ -479,13 +530,12 @@
         return `<button onclick="setMainCategory('${cat.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-sm transition ${activeClass}">${label}</button>`;
       }).join("");
 
-      // D: القسم الفرعي
       const relevantProducts = activeMainCategory === "all"
         ? allProducts
         : allProducts.filter(p => p.mainCat === activeMainCategory);
       const subCats = [...new Set(relevantProducts.map(p => p.subCat).filter(Boolean))];
 
-      if (subCats.length > 0 && activeMainCategory !== "all") {
+      if (subCats.length > 1 && activeMainCategory !== "all") {
         subWrapper.classList.remove("hidden");
         subBar.innerHTML = ["all", ...subCats].map(sub => {
           const label = sub === "all" ? `كل ${activeMainCategory}` : sub;
@@ -556,7 +606,6 @@
       const productUrl = `${DEFAULT_SEO.url}#${encodeURIComponent(item.slug)}`;
       const cleanTags = item.tags ? item.tags.replace(/https?:\/\/[^\s,]+/g, "").replace(/^,|,$/g, "").trim() : "";
 
-      // R: meta_title | S: meta_description | T: tags | Q: slug
       updateSEO({
         title: item.metaTitle || `${item.name} | توفيرك للعروض`,
         description: item.metaDesc || item.shortDesc || item.name,
@@ -595,7 +644,8 @@
 
           <div class="flex flex-wrap items-center gap-2 text-xs">
             ${item.mainCat ? `<span class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-full">${item.mainCat}</span>` : ""}
-            ${item.subCat ? `<span class="bg-slate-100 text-slate-700 font-bold px-3 py-1 rounded-full">${item.subCat}</span>` : ""}
+            ${item.subCat && item.subCat !== item.mainCat ? `<span class="bg-slate-100 text-slate-700 font-bold px-3 py-1 rounded-full">${item.subCat}</span>` : ""}
+            ${item.sku ? `<span class="text-slate-400 font-mono">SKU: ${item.sku}</span>` : ""}
             ${item.deliveryType ? `<span class="bg-blue-50 text-blue-700 font-bold px-2.5 py-1 rounded-full">🚚 ${item.deliveryType}</span>` : ""}
           </div>
 
@@ -607,9 +657,9 @@
             ${item.quantity ? `<span class="text-xs font-bold ${isOutOfStock ? 'text-red-600' : 'text-slate-500'}">(${isOutOfStock ? 'نفدت الكمية' : 'الكمية: ' + item.quantity})</span>` : ""}
           </div>
 
-          ${item.shortDesc ? `<p class="text-sm font-semibold text-slate-700 bg-amber-50/60 p-3 rounded-xl border border-amber-100">${item.shortDesc}</p>` : ""}
+          ${item.shortDesc && item.shortDesc !== item.name ? `<p class="text-sm font-semibold text-slate-700 bg-amber-50/60 p-3 rounded-xl border border-amber-100">${item.shortDesc}</p>` : ""}
 
-          ${item.longDesc ? `<div class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${item.longDesc}</div>` : ""}
+          ${item.longDesc && item.longDesc !== item.specs ? `<div class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${item.longDesc}</div>` : ""}
 
           ${specsHtml}
           ${tagsHtml}
@@ -644,14 +694,12 @@
         renderCategoryBars();
         renderProducts();
 
-        // دعم البحث المباشر من URL (?q=...) لـ SEO SearchAction
         const urlParams = new URLSearchParams(window.location.search);
         if (urlParams.get("q")) {
           document.getElementById("searchInput").value = urlParams.get("q");
           renderProducts();
         }
 
-        // فتح المنتج تلقائياً عبر #slug
         if (window.location.hash && window.location.hash.length > 1) {
           const targetSlug = decodeURIComponent(window.location.hash.substring(1));
           const found = allProducts.find(p => p.slug === targetSlug);
@@ -678,6 +726,7 @@
           (activeBadge === "new" && item.newArrival);
 
         const searchable = [
+          item.sku,
           item.name,
           item.mainCat,
           item.subCat,
@@ -723,13 +772,11 @@
                   onerror="this.onerror=null;this.src='preview.jpg';"
                   class="max-h-48 w-auto object-contain rounded-lg"
                 />
-                <!-- القسم الرئيسي والفرعي (C & D) -->
                 <div class="absolute top-3 right-3 flex flex-col gap-1 items-start">
                   ${item.mainCat ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border bg-amber-100 text-amber-800 border-amber-300">${item.mainCat}</span>` : ""}
-                  ${item.subCat ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${item.subCat}</span>` : ""}
+                  ${item.subCat && item.subCat !== item.mainCat ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${item.subCat}</span>` : ""}
                 </div>
 
-                <!-- شارات الأكثر مبيعاً / وصل حديثاً (K & L) -->
                 <div class="absolute top-3 left-3 flex flex-col gap-1 items-end">
                   ${item.bestSeller ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-600 text-white shadow-sm">🔥 الأكثر مبيعاً</span>` : ""}
                   ${item.newArrival ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow-sm">✨ وصل حديثاً</span>` : ""}
@@ -740,7 +787,7 @@
 
               <div class="p-5">
                 <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
-                  <span>${item.subCat || item.mainCat || ""}</span>
+                  <span>${item.sku ? `SKU: ${item.sku}` : ""}</span>
                   <span class="${isOutOfStock ? 'text-red-500 font-bold' : 'text-emerald-600 font-semibold'}">
                     ${isOutOfStock ? 'نفدت الكمية' : (item.status || 'متوفر')}
                   </span>
