@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>توفيرك | أقوى عروض وتخفيضات أمازون مصر</title>
-  <meta name="description" content="دليلك الذكي للتسوق وتوفير المال — اكتشف أقوى العروض والخصومات الحقيقية من أمازون مصر محدثة تلقائياً على مدار الساعة." />
+  <meta name="description" content="دليلك الذكي للتسوق وتوفير المال — اكتشف أقوى العروض والخصومات الحقيقية محدثة تلقائياً على مدار الساعة." />
 
   <!-- Open Graph / Social Media Link Preview (Facebook, WhatsApp, Telegram) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="توفيرك للعروض" />
   <meta property="og:url" content="https://tawfeerak-store.vercel.app/" />
   <meta property="og:title" content="توفيرك | أقوى عروض وتخفيضات أمازون مصر" />
-  <meta property="og:description" content="تابع أقوى العروض والخصومات الحصرية اليومية بروابط شراء مباشرة من أمازون مصر." />
+  <meta property="og:description" content="تابع أقوى العروض والخصومات الحصرية اليومية بروابط شراء مباشرة." />
   <meta property="og:image" content="https://tawfeerak-store.vercel.app/preview.jpg" />
   <meta property="og:image:secure_url" content="https://tawfeerak-store.vercel.app/preview.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -21,7 +21,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="توفيرك | أقوى عروض وتخفيضات أمازون مصر" />
-  <meta name="twitter:description" content="تابع أقوى العروض والخصومات الحصرية اليومية بروابط شراء مباشرة من أمازون مصر." />
+  <meta name="twitter:description" content="تابع أقوى العروض والخصومات الحصرية اليومية بروابط شراء مباشرة." />
   <meta name="twitter:image" content="https://tawfeerak-store.vercel.app/preview.jpg" />
 
   <!-- Google Fonts: Cairo -->
@@ -78,13 +78,13 @@
   <!-- Header -->
   <header class="bg-gradient-to-l from-brand-dark via-brand-navy to-brand-dark text-white shadow-lg sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3 cursor-pointer" onclick="setCategory('all')">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
         <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-brand-dark font-black text-2xl shadow-md">
           %
         </div>
         <div>
           <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">توفيرك <span class="text-amber-400">للعروض</span></h1>
-          <p class="text-xs text-slate-300">أقوى تخفيضات أمازون مصر لحظة بلحظة</p>
+          <p class="text-xs text-slate-300">أقوى التخفيضات والصفقات المميزة لحظة بلحظة</p>
         </div>
       </div>
 
@@ -93,7 +93,7 @@
         <input
           type="text"
           id="searchInput"
-          placeholder="ابحث عن منتج أو عرض..."
+          placeholder="ابحث بالاسم، القسم، المواصفات أو SKU..."
           class="w-full bg-white/10 border border-white/20 text-white placeholder-slate-300 rounded-xl py-2.5 pr-4 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white/15 transition"
         />
         <svg class="w-5 h-5 text-slate-300 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -103,26 +103,42 @@
     </div>
   </header>
 
-  <!-- Hero Banner -->
+  <!-- Hero & Categories Banner -->
   <section class="bg-brand-dark text-white border-b border-amber-500/20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="space-y-2 text-center md:text-right">
-        <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold px-3 py-1 rounded-full">
-          تحديث تلقائي مستمر على مدار 24 ساعة
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
-          وفّر فلوسك مع أقوى الصفقات اليومية المختارة بعناية
-        </h2>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
-          نجمع لك أفضل الخصومات الحقيقية من أمازون مصر بروابط شراء مباشرة وآمنة.
-        </p>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-5">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="space-y-1.5 text-center md:text-right">
+          <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold px-3 py-1 rounded-full">
+            تحديث تلقائي مستمر على مدار 24 ساعة
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">
+            وفّر فلوسك مع أقوى الصفقات اليومية المختارة بعناية
+          </h2>
+        </div>
+
+        <!-- Quick Special Filters (الأكثر مبيعاً / وصل حديثاً) -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button id="btnBestSeller" onclick="toggleBadgeFilter('bestseller')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-amber-400/40 bg-white/5 hover:bg-white/15 text-amber-300 transition">
+            🔥 الأكثر مبيعاً
+          </button>
+          <button id="btnNewArrival" onclick="toggleBadgeFilter('new')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-emerald-400/40 bg-white/5 hover:bg-white/15 text-emerald-300 transition">
+            ✨ وصل حديثاً
+          </button>
+        </div>
       </div>
 
-      <!-- Dynamic Category Filter Pills -->
-      <div class="flex flex-wrap items-center justify-center gap-2" id="filterButtons">
-        <button onclick="setCategory('all')" class="bg-amber-500 text-brand-dark font-bold px-4 py-2 rounded-xl text-sm shadow transition">
-          كل العروض
-        </button>
+      <!-- Main Categories Bar (C: القسم الرئيسي) -->
+      <div class="pt-2 border-t border-white/10">
+        <div class="flex flex-wrap items-center gap-2" id="mainCategoriesBar">
+          <button onclick="setMainCategory('all')" class="bg-amber-500 text-brand-dark font-bold px-4 py-2 rounded-xl text-sm shadow transition">
+            كل الأقسام
+          </button>
+        </div>
+      </div>
+
+      <!-- Subcategories Bar (D: القسم الفرعي) -->
+      <div id="subCategoriesWrapper" class="hidden pt-1">
+        <div class="flex flex-wrap items-center gap-2" id="subCategoriesBar"></div>
       </div>
     </div>
   </section>
@@ -133,7 +149,7 @@
     <div class="flex items-center justify-between mb-6">
       <div class="flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span id="dealsCount" class="text-sm font-bold text-slate-600">جاري تحميل أحدث العروض...</span>
+        <span id="dealsCount" class="text-sm font-bold text-slate-600">جاري تحميل المنتجات...</span>
       </div>
       <button onclick="loadProducts()" class="text-xs font-bold text-brand-navy hover:text-amber-600 flex items-center gap-1 transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -150,10 +166,21 @@
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
-      <p class="text-lg font-bold text-slate-700 mb-1">لا توجد عروض مطابقة لبحثك حالياً</p>
-      <p class="text-sm text-slate-500">جرّب مسح نص البحث أو اختيار "كل العروض".</p>
+      <p class="text-lg font-bold text-slate-700 mb-1">لا توجد منتجات مطابقة لبحثك حالياً</p>
+      <p class="text-sm text-slate-500 mb-4">جرّب مسح نص البحث أو إعادة ضبط الأقسام.</p>
+      <button onclick="resetFilters()" class="bg-amber-500 hover:bg-amber-600 text-brand-dark font-bold px-5 py-2 rounded-xl text-sm transition">
+        عرض كل المنتجات
+      </button>
     </div>
   </main>
+
+  <!-- Product Details Modal (O: الوصف التفصيلي + P: المواصفات + Q: slug + R/S: SEO) -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this) closeProductModal()">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 relative my-8 max-h-[90vh] overflow-y-auto">
+      <button onclick="closeProductModal()" class="sticky top-0 float-left w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 font-bold z-10">✕</button>
+      <div id="productModalContent"></div>
+    </div>
+  </div>
 
   <!-- Info Modal (About, Privacy, Terms, Contact) -->
   <div id="infoModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
@@ -184,27 +211,34 @@
   </footer>
 
   <script>
-    // رابط شيت Affiliate_Store_DB المنشور بصيغة CSV
+    // رابط شيت المنتجات المنشور بصيغة CSV
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUM25D8RgQVEmyMoIkMoitGLsnbv6FsVARL32uEc7xOA10uiuoX1BQ30Kng8mWkp96MUOIFtL8ZYk0/pub?gid=0&single=true&output=csv";
     const AMAZON_TAG = "discountm0f7c-21";
 
     let allProducts = [];
-    let activeCategory = "all";
+    let activeMainCategory = "all";
+    let activeSubCategory = "all";
+    let activeBadge = "all"; // 'all' | 'bestseller' | 'new'
+
+    const DEFAULT_SEO = {
+      title: document.title,
+      description: document.querySelector('meta[name="description"]').getAttribute("content")
+    };
 
     const PAGES_CONTENT = {
       about: {
         title: "من نحن — متجر توفيرك (Tawfeerak)",
         body: `<p>مرحباً بك في منصة <strong>توفيرك (Tawfeerak)</strong>، دليلك الذكي للتسوق وتوفير المال في مصر.</p>
-               <p>نرصد يومياً أقوى العروض والخصومات الحقيقية على أمازون مصر ونعرضها لك بشكل منظم ومحدّث لحظة بلحظة لتصل لأفضل سعر بأقل مجهود.</p>`
+               <p>نرصد يومياً أقوى العروض والخصومات الحقيقية ونعرضها لك بشكل منظم ومحدّث لحظة بلحظة لتصل لأفضل سعر بأقل مجهود.</p>`
       },
       privacy: {
         title: "سياسة الخصوصية",
         body: `<p>نحترم خصوصيتك بالكامل؛ موقع توفيرك لا يطلب أي بيانات شخصية أو بنكية ولا يقوم بعمليات بيع مباشرة داخل الموقع.</p>
-               <p>عند الضغط على أي عرض، يتم توجيهك مباشرة إلى الموقع الرسمي للبائع (أمازون مصر) لإتمام عملية الشراء بأمان تام.</p>`
+               <p>عند الضغط على أي عرض، يتم توجيهك مباشرة إلى الموقع الرسمي للبائع لإتمام عملية الشراء بأمان تام.</p>`
       },
       terms: {
         title: "الشروط والأحكام",
-        body: `<p>الأسعار وتوافر المنتجات تخضع للتحديث المستمر على موقع أمازون مصر وقد تتغير في أي وقت حسب سياسة البائع.</p>
+        body: `<p>الأسعار وتوافر المنتجات تخضع للتحديث المستمر على موقع البائع وقد تتغير في أي وقت.</p>
                <p>يرجى مراجعة السعر النهائي وتفاصيل الشحن على صفحة المنتج الرسمية قبل تأكيد الطلب.</p>`
       },
       contact: {
@@ -224,6 +258,12 @@
 
     function closeModal() {
       document.getElementById("infoModal").classList.add("hidden");
+    }
+
+    function isTruthyFlag(val) {
+      if (!val) return false;
+      const v = String(val).trim().toLowerCase();
+      return ["نعم", "yes", "true", "1", "✓", "active", "نشط", "متاح"].includes(v);
     }
 
     function parseCSV(text) {
@@ -262,56 +302,259 @@
       }
 
       if (rows.length < 2) return [];
-      const headers = rows[0].map(h => h.trim().toLowerCase());
-      return rows.slice(1).map(r => {
-        const obj = {};
-        headers.forEach((h, idx) => {
-          obj[h] = r[idx] || "";
-        });
-        return obj;
-      }).filter(item => item.title && item.affiliate_url).reverse();
+
+      // قراءة الأعمدة حسب ترتيب A إلى T مع دعم المطابقة بالاسم أو بالترتيب
+      return rows.slice(1).map((r, idx) => {
+        const sku = (r[0] || "").trim();             // A: SKU
+        const name = (r[1] || "").trim();            // B: اسم المنتج
+        const mainCat = (r[2] || "").trim();         // C: القسم الرئيسي
+        const subCat = (r[3] || "").trim();          // D: القسم الفرعي
+        const price = (r[4] || "").trim();           // E: السعر
+        const currency = (r[5] || "ج.م").trim();     // F: العملة
+        const oldPrice = (r[6] || "").trim();        // G: السعر قبل الخصم
+        const quantity = (r[7] || "").trim();        // H: الكمية
+        const status = (r[8] || "").trim();          // I: الحالة
+        const deliveryType = (r[9] || "").trim();    // J: نوع التسليم
+        const bestSeller = (r[10] || "").trim();     // K: الأكثر مبيعاً
+        const newArrival = (r[11] || "").trim();     // L: وصل حديثاً
+        const image = (r[12] || "").trim();          // M: رابط الصورة
+        const shortDesc = (r[13] || "").trim();      // N: الوصف المختصر
+        const longDesc = (r[14] || "").trim();       // O: الوصف التفصيلي
+        const specs = (r[15] || "").trim();          // P: المواصفات
+        const slug = (r[16] || sku || `prod-${idx}`).trim(); // Q: slug
+        const metaTitle = (r[17] || "").trim();      // R: meta_title
+        const metaDesc = (r[18] || "").trim();       // S: meta_description
+        const tags = (r[19] || "").trim();           // T: tags
+        const extraLink = (r[20] || "").trim();      // U: رابط الشراء المباشر إن وُجد في عمود إضافي
+
+        return {
+          sku,
+          name,
+          mainCat,
+          subCat,
+          price,
+          currency,
+          oldPrice,
+          quantity,
+          status,
+          deliveryType,
+          bestSeller: isTruthyFlag(bestSeller),
+          newArrival: isTruthyFlag(newArrival),
+          image,
+          shortDesc,
+          longDesc,
+          specs,
+          slug,
+          metaTitle,
+          metaDesc,
+          tags,
+          extraLink
+        };
+      }).filter(item => {
+        if (!item.name) return false;
+        // إخفاء المنتجات غير النشطة أو المحذوفة إذا تم تحديد الحالة
+        const st = item.status.toLowerCase();
+        if (["غير نشط", "مخفي", "مسودة", "inactive", "draft", "hidden"].includes(st)) return false;
+        return true;
+      }).reverse();
     }
 
-    function ensureAffiliateTag(url) {
-      if (!url) return "#";
-      if (url.includes("amazon.eg") && !url.includes("tag=")) {
-        return url + (url.includes("?") ? "&" : "?") + "tag=" + AMAZON_TAG;
+    function getProductLink(item) {
+      // البحث عن رابط خارجي في extraLink أو tags أو slug إن كان رابطاً
+      const candidates = [item.extraLink, item.tags, item.slug];
+      for (const c of candidates) {
+        if (c && (c.startsWith("http://") || c.startsWith("https://"))) {
+          if (c.includes("amazon.eg") && !c.includes("tag=")) {
+            return c + (c.includes("?") ? "&" : "?") + "tag=" + AMAZON_TAG;
+          }
+          return c;
+        }
       }
-      return url;
+      return null;
     }
 
-    function renderCategoryButtons() {
-      const container = document.getElementById("filterButtons");
-      const categories = ["all", ...new Set(allProducts.map(p => p.category).filter(Boolean))];
+    function formatPrice(val, currency) {
+      if (!val) return "";
+      if (currency && !val.includes(currency)) {
+        return `${val} ${currency}`;
+      }
+      return val;
+    }
 
-      container.innerHTML = categories.map(cat => {
-        const isAll = cat === "all";
-        const label = isAll ? "كل العروض" : cat;
-        const activeClass = activeCategory === cat
+    function renderCategoryBars() {
+      const mainBar = document.getElementById("mainCategoriesBar");
+      const subWrapper = document.getElementById("subCategoriesWrapper");
+      const subBar = document.getElementById("subCategoriesBar");
+
+      // C: القسم الرئيسي
+      const mainCats = ["all", ...new Set(allProducts.map(p => p.mainCat).filter(Boolean))];
+      mainBar.innerHTML = mainCats.map(cat => {
+        const label = cat === "all" ? "كل الأقسام" : cat;
+        const activeClass = activeMainCategory === cat
           ? "bg-amber-500 text-brand-dark font-bold shadow"
           : "bg-white/10 hover:bg-white/20 text-white font-semibold";
-        return `<button onclick="setCategory('${cat.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-sm transition ${activeClass}">${label}</button>`;
+        return `<button onclick="setMainCategory('${cat.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-sm transition ${activeClass}">${label}</button>`;
       }).join("");
+
+      // D: القسم الفرعي بناءً على القسم الرئيسي المختار
+      const relevantProducts = activeMainCategory === "all"
+        ? allProducts
+        : allProducts.filter(p => p.mainCat === activeMainCategory);
+      const subCats = [...new Set(relevantProducts.map(p => p.subCat).filter(Boolean))];
+
+      if (subCats.length > 0 && activeMainCategory !== "all") {
+        subWrapper.classList.remove("hidden");
+        subBar.innerHTML = ["all", ...subCats].map(sub => {
+          const label = sub === "all" ? `كل ${activeMainCategory}` : sub;
+          const activeClass = activeSubCategory === sub
+            ? "bg-white text-brand-dark font-bold shadow"
+            : "bg-white/10 hover:bg-white/20 text-slate-200 font-medium";
+          return `<button onclick="setSubCategory('${sub.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-lg text-xs transition ${activeClass}">${label}</button>`;
+        }).join("");
+      } else {
+        subWrapper.classList.add("hidden");
+        subBar.innerHTML = "";
+      }
     }
 
-    function setCategory(cat) {
-      activeCategory = cat;
-      renderCategoryButtons();
+    function setMainCategory(cat) {
+      activeMainCategory = cat;
+      activeSubCategory = "all";
+      renderCategoryBars();
       renderProducts();
+    }
+
+    function setSubCategory(sub) {
+      activeSubCategory = sub;
+      renderCategoryBars();
+      renderProducts();
+    }
+
+    function toggleBadgeFilter(type) {
+      activeBadge = activeBadge === type ? "all" : type;
+      const btnBest = document.getElementById("btnBestSeller");
+      const btnNew = document.getElementById("btnNewArrival");
+
+      btnBest.className = activeBadge === "bestseller"
+        ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-brand-dark shadow transition"
+        : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-amber-400/40 bg-white/5 hover:bg-white/15 text-amber-300 transition";
+
+      btnNew.className = activeBadge === "new"
+        ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500 text-brand-dark shadow transition"
+        : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-emerald-400/40 bg-white/5 hover:bg-white/15 text-emerald-300 transition";
+
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeMainCategory = "all";
+      activeSubCategory = "all";
+      activeBadge = "all";
+      document.getElementById("searchInput").value = "";
+      toggleBadgeFilter("all");
+      renderCategoryBars();
+      renderProducts();
+    }
+
+    function openProductModal(slug) {
+      const item = allProducts.find(p => p.slug === slug);
+      if (!item) return;
+
+      // R: meta_title & S: meta_description & Q: slug
+      if (item.metaTitle) document.title = item.metaTitle;
+      if (item.metaDesc) {
+        document.querySelector('meta[name="description"]').setAttribute("content", item.metaDesc);
+      }
+      if (item.slug && !item.slug.startsWith("http")) {
+        history.replaceState(null, "", "#" + encodeURIComponent(item.slug));
+      }
+
+      const imgUrl = item.image && item.image.startsWith("http") ? item.image : "preview.jpg";
+      const externalUrl = getProductLink(item);
+      const isOutOfStock = item.quantity !== "" && Number(item.quantity) <= 0;
+
+      const specsHtml = item.specs
+        ? `<div class="mt-4 bg-slate-50 rounded-xl p-4 border border-slate-200">
+             <h4 class="font-extrabold text-slate-900 text-sm mb-2">المواصفات الفنية:</h4>
+             <ul class="list-disc pr-5 space-y-1 text-xs sm:text-sm text-slate-700">
+               ${item.specs.split("|").map(s => `<li>${s.trim()}</li>`).join("")}
+             </ul>
+           </div>`
+        : "";
+
+      const tagsHtml = item.tags && !item.tags.startsWith("http")
+        ? `<div class="mt-4 flex flex-wrap gap-1.5">
+             ${item.tags.split(",").map(t => `<span class="text-xs bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">#${t.trim()}</span>`).join("")}
+           </div>`
+        : "";
+
+      document.getElementById("productModalContent").innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-slate-50 rounded-xl p-4 flex items-center justify-center border border-slate-100">
+            <img src="${imgUrl}" alt="${item.name}" onerror="this.onerror=null;this.src='preview.jpg';" class="max-h-64 w-auto object-contain rounded-lg" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            ${item.mainCat ? `<span class="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-full">${item.mainCat}</span>` : ""}
+            ${item.subCat ? `<span class="bg-slate-100 text-slate-700 font-bold px-3 py-1 rounded-full">${item.subCat}</span>` : ""}
+            ${item.sku ? `<span class="text-slate-400 font-mono">SKU: ${item.sku}</span>` : ""}
+            ${item.deliveryType ? `<span class="bg-blue-50 text-blue-700 font-bold px-2.5 py-1 rounded-full">🚚 ${item.deliveryType}</span>` : ""}
+          </div>
+
+          <h3 class="text-xl font-black text-slate-900 leading-snug">${item.name}</h3>
+
+          <div class="flex flex-wrap items-baseline gap-3">
+            ${item.price ? `<span class="text-2xl font-black text-emerald-600">${formatPrice(item.price, item.currency)}</span>` : ""}
+            ${item.oldPrice ? `<span class="text-base text-slate-400 line-through font-semibold">${formatPrice(item.oldPrice, item.currency)}</span>` : ""}
+            ${item.quantity ? `<span class="text-xs font-bold ${isOutOfStock ? 'text-red-600' : 'text-slate-500'}">(${isOutOfStock ? 'نفدت الكمية' : 'الكمية المتاحة: ' + item.quantity})</span>` : ""}
+          </div>
+
+          ${item.shortDesc ? `<p class="text-sm font-semibold text-slate-700 bg-amber-50/60 p-3 rounded-xl border border-amber-100">${item.shortDesc}</p>` : ""}
+
+          ${item.longDesc ? `<div class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${item.longDesc}</div>` : ""}
+
+          ${specsHtml}
+          ${tagsHtml}
+
+          ${externalUrl ? `
+            <div class="pt-3">
+              <a href="${externalUrl}" target="_blank" rel="nofollow sponsored noopener" class="w-full block text-center font-extrabold text-base py-3.5 px-5 rounded-xl shadow transition bg-amber-500 hover:bg-amber-600 text-brand-dark">
+                🛒 شاهد الصور
+              </a>
+            </div>
+          ` : ""}
+        </div>
+      `;
+
+      document.getElementById("productModal").classList.remove("hidden");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.add("hidden");
+      document.title = DEFAULT_SEO.title;
+      document.querySelector('meta[name="description"]').setAttribute("content", DEFAULT_SEO.description);
+      history.replaceState(null, "", window.location.pathname);
     }
 
     async function loadProducts() {
       const countEl = document.getElementById("dealsCount");
       try {
-        countEl.textContent = "جاري تحديث العروض...";
+        countEl.textContent = "جاري تحديث المنتجات...";
         const res = await fetch(GOOGLE_SHEET_CSV_URL + "&t=" + Date.now());
         const csvText = await res.text();
         allProducts = parseCSV(csvText);
-        renderCategoryButtons();
+        renderCategoryBars();
         renderProducts();
+
+        // فتح المنتج تلقائياً إذا كان الرابط يحتوي على #slug
+        if (window.location.hash && window.location.hash.length > 1) {
+          const targetSlug = decodeURIComponent(window.location.hash.substring(1));
+          const found = allProducts.find(p => p.slug === targetSlug);
+          if (found) openProductModal(found.slug);
+        }
       } catch (err) {
         console.error("Error fetching sheet:", err);
-        countEl.textContent = "تعذر تحميل العروض حالياً، حاول التحديث";
+        countEl.textContent = "تعذر تحميل المنتجات حالياً، حاول التحديث";
       }
     }
 
@@ -322,15 +565,28 @@
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
 
       const filtered = allProducts.filter(item => {
-        const title = (item.title || "").toLowerCase();
-        const features = (item.features || "").toLowerCase();
-        const cat = (item.category || "");
-        const matchesSearch = !query || title.includes(query) || features.includes(query);
-        const matchesCat = activeCategory === "all" || cat === activeCategory;
-        return matchesSearch && matchesCat;
+        const matchesMain = activeMainCategory === "all" || item.mainCat === activeMainCategory;
+        const matchesSub = activeSubCategory === "all" || item.subCat === activeSubCategory;
+        const matchesBadge =
+          activeBadge === "all" ||
+          (activeBadge === "bestseller" && item.bestSeller) ||
+          (activeBadge === "new" && item.newArrival);
+
+        const searchable = [
+          item.sku,
+          item.name,
+          item.mainCat,
+          item.subCat,
+          item.shortDesc,
+          item.specs,
+          item.tags
+        ].join(" ").toLowerCase();
+
+        const matchesSearch = !query || searchable.includes(query);
+        return matchesMain && matchesSub && matchesBadge && matchesSearch;
       });
 
-      countEl.textContent = `العروض المتاحة الآن: ${filtered.length} عرض`;
+      countEl.textContent = `المنتجات المتاحة الآن: ${filtered.length} منتج`;
 
       if (filtered.length === 0) {
         grid.innerHTML = "";
@@ -341,50 +597,91 @@
       emptyState.classList.add("hidden");
       grid.innerHTML = filtered.map(item => {
         const imgUrl = item.image && item.image.startsWith("http") ? item.image : "preview.jpg";
-        const catName = item.category || "عروض مميزة";
-        const link = ensureAffiliateTag(item.affiliate_url);
-        const featuresList = item.features
-          ? `<ul class="space-y-1">${item.features.split("|").map(f => `<li>${f.trim()}</li>`).join("")}</ul>`
+        const externalUrl = getProductLink(item);
+        const isOutOfStock = item.quantity !== "" && Number(item.quantity) <= 0;
+
+        const shortList = item.shortDesc
+          ? `<p class="text-xs sm:text-sm text-slate-600 line-clamp-2 mb-2">${item.shortDesc}</p>`
+          : "";
+
+        const specsPreview = item.specs
+          ? `<ul class="space-y-1">${item.specs.split("|").slice(0, 3).map(f => `<li>${f.trim()}</li>`).join("")}</ul>`
           : "";
 
         return `
           <article class="product-card bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between shadow-sm">
             <div>
-              <div class="relative bg-white h-56 p-4 flex items-center justify-center border-b border-slate-100">
+              <div onclick="openProductModal('${item.slug.replace(/'/g, "\\'")}')" class="cursor-pointer relative bg-white h-56 p-4 flex items-center justify-center border-b border-slate-100">
                 <img
                   src="${imgUrl}"
-                  alt="${item.title}"
+                  alt="${item.name}"
                   onerror="this.onerror=null;this.src='preview.jpg';"
                   class="max-h-48 w-auto object-contain rounded-lg"
                 />
-                <span class="absolute top-3 right-3 text-xs font-extrabold px-3 py-1 rounded-full border bg-amber-100 text-amber-800 border-amber-300">
-                  ${catName}
-                </span>
+                <!-- القسم الرئيسي والفرعي -->
+                <div class="absolute top-3 right-3 flex flex-col gap-1 items-start">
+                  ${item.mainCat ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border bg-amber-100 text-amber-800 border-amber-300">${item.mainCat}</span>` : ""}
+                  ${item.subCat ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700">${item.subCat}</span>` : ""}
+                </div>
+
+                <!-- شارات الأكثر مبيعاً / وصل حديثاً -->
+                <div class="absolute top-3 left-3 flex flex-col gap-1 items-end">
+                  ${item.bestSeller ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-600 text-white shadow-sm">🔥 الأكثر مبيعاً</span>` : ""}
+                  ${item.newArrival ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow-sm">✨ وصل حديثاً</span>` : ""}
+                </div>
+
+                ${item.deliveryType ? `<span class="absolute bottom-2 left-3 text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">🚚 ${item.deliveryType}</span>` : ""}
               </div>
 
               <div class="p-5">
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-2 line-clamp-2">
-                  ${item.title}
-                </h3>
-                <div class="flex items-baseline gap-2.5 mb-3">
-                  <span class="text-xl font-black text-emerald-600">${item.price || "السعر على الموقع"}</span>
-                  ${item.old_price ? `<span class="text-sm text-slate-400 line-through font-semibold">${item.old_price}</span>` : ""}
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+                  <span>${item.sku ? `SKU: ${item.sku}` : ""}</span>
+                  <span class="${isOutOfStock ? 'text-red-500 font-bold' : 'text-emerald-600 font-semibold'}">
+                    ${isOutOfStock ? 'نفدت الكمية' : (item.status || 'متوفر')}
+                  </span>
                 </div>
+
+                <h3 onclick="openProductModal('${item.slug.replace(/'/g, "\\'")}')" class="cursor-pointer hover:text-amber-600 text-base sm:text-lg font-extrabold text-slate-900 leading-snug mb-2 line-clamp-2 transition">
+                  ${item.name}
+                </h3>
+
+                <div class="flex items-baseline gap-2.5 mb-3">
+                  ${item.price ? `<span class="text-xl font-black text-emerald-600">${formatPrice(item.price, item.currency)}</span>` : ""}
+                  ${item.oldPrice ? `<span class="text-sm text-slate-400 line-through font-semibold">${formatPrice(item.oldPrice, item.currency)}</span>` : ""}
+                </div>
+
+                ${shortList}
                 <div class="desc-list text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  ${featuresList}
+                  ${specsPreview}
                 </div>
               </div>
             </div>
 
-            <div class="px-5 pb-5 pt-2">
-              <a
-                href="${link}"
-                target="_blank"
-                rel="nofollow sponsored noopener"
-                class="w-full block text-center font-extrabold text-sm sm:text-base py-3 px-4 rounded-xl shadow-sm transition bg-amber-500 hover:bg-amber-600 text-brand-dark"
+            <div class="px-5 pb-5 pt-2 flex gap-2">
+              ${externalUrl ? `
+                <a
+                  href="${externalUrl}"
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="flex-1 text-center font-extrabold text-sm sm:text-base py-3 px-4 rounded-xl shadow-sm transition bg-amber-500 hover:bg-amber-600 text-brand-dark"
+                >
+                  🛒 شاهد الصور
+                </a>
+              ` : `
+                <button
+                  onclick="openProductModal('${item.slug.replace(/'/g, "\\'")}')"
+                  class="flex-1 text-center font-extrabold text-sm sm:text-base py-3 px-4 rounded-xl shadow-sm transition bg-amber-500 hover:bg-amber-600 text-brand-dark"
+                >
+                  🛒 شاهد الصور
+                </button>
+              `}
+              <button
+                onclick="openProductModal('${item.slug.replace(/'/g, "\\'")}')"
+                title="التفاصيل والمواصفات"
+                class="px-3.5 py-3 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold text-sm transition"
               >
-                🛒 شاهد الصور
-              </a>
+                التفاصيل
+              </button>
             </div>
           </article>
         `;
